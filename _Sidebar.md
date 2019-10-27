@@ -4,7 +4,7 @@
 
 [Initializing the SDK](wiki/Initializing%20the%20SDK)
 
-[Managing environments - during integration only](wiki/Managing%20environments)
+[Managing environments](wiki/Managing%20environments)
 
 [Tracking screen visits](wiki/Tracking%20screen%20visits)
 
