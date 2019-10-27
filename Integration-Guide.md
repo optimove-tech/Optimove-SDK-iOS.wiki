@@ -1,5 +1,3 @@
-# Optimove-iOS-SDK-Integration-Guide
-
 In this guide we will discuss the steps necessary to implement the Optimove iOS SDK for your native application. It will go through the following steps necessary to have the basic & advanced SDK ready to track events on your native applicataion. 
 
 ### Basic Setup
