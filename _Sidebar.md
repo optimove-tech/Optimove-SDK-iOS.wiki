@@ -20,6 +20,6 @@
 
 # Optipush
 
-[Setup](Setup)
+[Setup](Optipush%20-%20Setup)
 
 [Testing](Testing)
