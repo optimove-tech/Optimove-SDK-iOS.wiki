@@ -1,4 +1,4 @@
-# Managing iOS Environments
+# Multiple application environments
 
 Optimove supports multiple application environments to allow you to send your SDK log details to Optimove during integration phase.
 

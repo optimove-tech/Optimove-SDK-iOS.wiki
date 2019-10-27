@@ -1,6 +1,4 @@
-# Initializing Optimove iOS SDK
-
-## Preface
+# Preface
 
 Optimove SDK provides 3 frameworks:
 
