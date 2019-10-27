@@ -1,5 +1,3 @@
-# iOS Prerequisites
-
 ## Versioning
 
 > Optimove uses [semantic versioning](https://semver.org/), which means that each time you `pod update`, Optimove SDK will automatically get updated with any minor features, improvements and hot-fixes.

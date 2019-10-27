@@ -1,4 +1,4 @@
-# Tracking custom events
+# Custom events
 
 Once you and the Optimove Product Integration Team have reviewed your use cases, you will define the custom events together. The Product Integration Team will configure your particular events and parameters within your Optimove site, while you will be responsible for passing the event and parameter information to Optimove.
 

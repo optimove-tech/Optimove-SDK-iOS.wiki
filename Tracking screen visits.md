@@ -1,4 +1,4 @@
-# Tracking Screen Visits
+# Screen Visits
 
 To track which screens the user has visited in your app, call one of the overloads of `setScreenVisit` methods of the Optimove singleton after the SDK has been successfully initialized:
 

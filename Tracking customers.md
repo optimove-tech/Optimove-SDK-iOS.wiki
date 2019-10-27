@@ -1,5 +1,3 @@
-# Tracking customers
-
 ## Send customer ID to Optimove When
 
 - Upon user account creation / login
