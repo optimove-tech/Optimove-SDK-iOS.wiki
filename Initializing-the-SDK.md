@@ -1,10 +1,12 @@
 # Preface
 
-Optimove SDK provides 3 frameworks:
+Optimove SDK provides frameworks:
 
-- `OptimoveSDK.framework` – static framework, "Allow app extension API only" disabled.
-- `OptimoveNotificationServiceExtension.framework` – dynamic framework, "Allow app extension API only" enabled.
-- `OptimoveCore.framework` - dynamic framework, "Allow app extension API only" enabled.
+| Framework | Mach-O type | Allow app extension API only |
+| --- | --- | --- |
+| OptimoveSDK | static | disabled |
+| OptimoveNotificationServiceExtension | dynamic | enabled |
+| OptimoveCore | dynamic | enabled |
 
 ## 1. Download the Optimove SDK
 
