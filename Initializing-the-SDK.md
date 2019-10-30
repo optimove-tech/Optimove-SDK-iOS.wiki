@@ -10,7 +10,7 @@ Optimove SDK provides frameworks:
 
 ## 1. Download the Optimove SDK
 
-### [Via Cocoapods](wiki/Installation-via-Cocoapods)
+### [Via Cocoapods](Installation-via-Cocoapods)
 
 ### Via Carthage
 
