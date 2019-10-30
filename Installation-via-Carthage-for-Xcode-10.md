@@ -1,4 +1,4 @@
-The instruction written for Xcode 10.  
+The instruction is written for Xcode 10.  
 
 1. If you haven't already, install [Carthage](https://github.com/Carthage/Carthage#installing-carthage)
 
@@ -28,7 +28,7 @@ The instruction written for Xcode 10.
         /usr/local/bin/carthage copy-frameworks
     ```
 
-9. On this step you could use separated lines for input/output files, but for this tutorial we will describe a list file. Create `.xcfilelist` files according steps `9.1` and `9.2`. Or use already prepared `.xcfilelist` files from [source](https://github.com/optimove-tech/Optimove-SDK-iOS-Source-Code).
+9. On this step, you could use separated lines for input/output files, but for this tutorial, we will describe a list file. Create `.xcfilelist` files according to steps `9.1` and `9.2`. Or use already prepared `.xcfilelist` files from [source](https://github.com/optimove-tech/Optimove-SDK-iOS-Source-Code).
 
 - 9.1. Add an `input.xcfilelist` file path under ***Input Files Lists***. File has to contain:
 
@@ -50,7 +50,6 @@ The instruction written for Xcode 10.
  
 > - Note that you shouldn't add the OptimoveSDK and all Firebase frameworks to the Carthage build phase (`copy-frameworks`). The frameworks include static libraries that are linked at build time. More about [Firebase Carthage](https://github.com/firebase/firebase-ios-sdk/blob/master/Carthage.md).
 > - Additionally can verify Firebase dependency components installation [here](https://github.com/firebase/firebase-ios-sdk/blob/master/Carthage.md).
->
 
-> **Important Note for Cocoapods and Carthage**:
-> Use the `~>` operator to seamlessly get the latest, backwards-compatible, Optimove SDK. Every time you'd run `pod update` or `cart update` you'll get the latest stable version.
+> **Important Note**:
+> Use the `~>` operator to get the latest, backward-compatible, Optimove SDK seamlessly. Every time you'd run `carthage update`, you'll get the latest stable version.
