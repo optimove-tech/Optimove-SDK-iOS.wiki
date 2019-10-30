@@ -1,3 +1,5 @@
+The instruction written for Xcode 11.  
+
 1. If you haven't already, install [Carthage](https://github.com/Carthage/Carthage#installing-carthage)
 
 2. Create or update a Cartfile:
@@ -16,8 +18,7 @@
 
 6. Since OptimoveSDK uses [Firebase](https://github.com/firebase/firebase-ios-sdk) dependencies, you will find a lot of implicitly added dependencies from Google. Make sure that all of them mark as `Do not Embed`, because they are static frameworks.
 
-- 6.1 [Delete Firebase.framework](https://github.com/firebase/firebase-ios-sdk/issues/911#issuecomment-372455235) from ***Frameworks, Libraries, and Embedded Content*** (***Linked Frameworks and Libraries*** for Xcode 10).
-
+- 6.1 [Delete Firebase.framework](https://github.com/firebase/firebase-ios-sdk/issues/911#issuecomment-372455235) from ***Frameworks, Libraries, and Embedded Content***.
 [![Screen-Shot-2019-10-27-at-11-06-47.png](https://i.postimg.cc/G2rdRH4j/Screen-Shot-2019-10-27-at-11-06-47.png)](https://postimg.cc/bG6KHYHG)
 
 7. Add the `-ObjC` flag to `OTHER_LDFLAGS` in ***Build Settings*** for the **App** target.
