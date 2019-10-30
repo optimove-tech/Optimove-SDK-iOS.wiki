@@ -36,7 +36,7 @@ Optimove SDK provides frameworks:
 2. Create or update a Cartfile:
 
     ``` bash
-    github "optimove-tech/Optimove-SDK-iOS-Source-Code"
+    github "optimove-tech/Optimove-SDK-iOS"
     ```
 
 3. Run `carthage update`.  
