@@ -1,4 +1,4 @@
-The instruction written for Xcode 11.  
+> This instruction written for Xcode 11. If you are using Xcode 10, please, use another [instruction](Installation-via-Carthage-for-Xcode-10).
 
 1. If you haven't already, install [Carthage](https://github.com/Carthage/Carthage#installing-carthage)
 
