@@ -10,9 +10,9 @@ Optimove SDK provides frameworks:
 
 ## 1. Installation the Optimove SDK
 
-### [Cocoapods](Installation-via-Cocoapods)
+[Cocoapods](Installation-via-Cocoapods)
 
-### [Carthage](Installation-via-Carthage)
+[Carthage](Installation-via-Carthage)
 
 ## 2. Adding Optimove SDK Details
 
