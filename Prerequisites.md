@@ -30,6 +30,6 @@ Send the follow details to Optimove Product Integration team in order to receive
 
 ## Optimove SDK Demo Application
 
-1. [Example iOS Swift App](https://github.com/optimove-tech/Optimove-SDK-iOS/example-apps/swift-demo-app)
-2. [Example iOS Swift App that has direct Firebase dependency](https://github.com/optimove-tech/Optimove-SDK-iOS/example-apps/swift-demo-app-with-direct-firebase-dependency)
-3. [Example iOS Objective C App](https://github.com/optimove-tech/Optimove-SDK-iOS/example-apps/objc-demo-app)
+1. [Example iOS Swift App](https://github.com/optimove-tech/Optimove-SDK-iOS/examples/swift-demo-app)
+2. [Example iOS Swift App that has direct Firebase dependency](https://github.com/optimove-tech/Optimove-SDK-iOS/examples/swift-demo-app-with-direct-firebase-dependency)
+3. [Example iOS Objective C App](https://github.com/optimove-tech/Optimove-SDK-iOS/examples/objc-demo-app)
