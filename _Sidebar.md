@@ -1,5 +1,7 @@
 # Basic Setup
 
+[Home]()
+
 [Prerequisites](Prerequisites)
 
 [Initializing the SDK](Initializing%20the%20SDK)
