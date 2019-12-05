@@ -1,6 +1,6 @@
 # Basic Setup
 
-[Home]()
+[Home](Home)
 
 [Prerequisites](Prerequisites)
 
