@@ -8,7 +8,7 @@ In order to enable Optimove to track the push notifications, you'll need to add 
 
 1. Select `File > New > Target` on XCode
 2. Select the Notification Service Extension target from the `iOS > Application` section
-[![Adding Notification Extension Service template](images/add-nse.png)](images/add-nse.png)
+![Adding Notification Extension Service template](images/add-nse.png)
 3. Click `Next`
 4. Specify a name for your extension
 5. Click `Finish`
@@ -39,15 +39,15 @@ end
 
 ## 2. Aligning Deployment Targets
 
-Open your Notification Service Extension's `General` settings tab. Make sure that its `Deployment Target` is **exatly** the same as your App's `Deployment Target`
-[![Screen-Shot-2019-08-07-at-14-50-36.png](https://i.postimg.cc/8PNQqRpf/Screen-Shot-2019-08-07-at-14-50-36.png)](https://postimg.cc/HjZhM77T)
+Open your Notification Service Extension's `General` settings tab. Make sure that its `Deployment Target` is **exactly** the same as your App's `Deployment Target`
+![Targets alignment](images/targets-alignment.png)
 
 ## 3. Setting up Capabilities
 
 Open the **Capabilities** section of your Application's App Target and follow the steps below:
 
 1. Enable the `App Groups` capability and add the following group: `group.<YOUR_APP_TARGET_BUNDLE_ID>.optimove`
-![\[Screenshot\]](https://raw.githubusercontent.com/optimove-tech/Optipush-Guide/master/Opitpush%20for%20iOS/Screen%20Shot%202018-07-02%20at%2018.06.21.png)
+![App groups](images/app-group.png)
 
 > ***App Groups*** allow the `Notification Service Extension` and the Application processes to communicate, even though they run in different, isolated environments.
 
@@ -128,8 +128,11 @@ import UserNotifications
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let info = OptimoveTenantInfo(tenantToken: "<YOUR_TENANT_TOKEN>", configName:"<YOUR_CONFIG_NAME>")
-        Optimove.configure(for: info)
+        let tenantInfo = OptimoveTenantInfo(
+          tenantToken: "<YOUR_TENANT_TOKEN>",
+          configName:"<YOUR_CONFIG_NAME>"
+        )
+        Optimove.configure(for: tenantInfo)
 
         UNUserNotificationCenter.current().delegate = self
         return true
@@ -152,41 +155,6 @@ import UserNotifications
         if isHandledByOptimove { return }
         // The notification didn't originate from Optimove's servers, so the app must handle it. Below is the default implementation
         completionHandler([.alert, .badge, .sound])
-    }
-}
-```
-
-# Optipush: Handling Dynamic Deep Links from Optimove
-
-When an Optipush notification is sent with a deep link, it can be passed to the hosting application using the `OptimoveDeepLinkCallback`.
-
-1. The `UIViewController` class that is responsible for deep link routing needs to conform to the `OptimoveDeepLinkCallback` protocol by doing the following:
-   1. Implement the `didReceive(deepLink:)` callback
-   2. Get the targeted screen from the `OptimoveDeepLinkComponents`'s `screenName` property
-   3. Get any custom, personalized parameters from the `OptimoveDeepLinkComponents`'s `params` property
-2. Register the `OptimoveDeepLinkCallback` to receive Deep Links from the SDK if available: `Optimove.shared.register(deepLinkResponder: OptimoveDeepLinkResponder(self))`
-
-Example code snippet:
-
-```swift
-class ViewController: UIViewController, OptimoveDeepLinkCallback {
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        Optimove.shared.register(deepLinkResponder: OptimoveDeepLinkResponder(self))
-    }
-
-    func didReceive(deepLink: OptimoveDeepLinkComponents?) {
-        guard let deepLink = deepLink else { 
-            // Here you could handle an error
-            return 
-        }
-        
-        // Retrieve the targeted screen name
-        let screenName = deepLink.screenName
-        
-        // Retrieve the deep link Key-Value parameters
-        let deepLinkParams = deepLink.parameters
     }
 }
 ```

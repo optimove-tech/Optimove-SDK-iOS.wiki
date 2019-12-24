@@ -10,8 +10,8 @@
 
 ## Dependency Manager
 
-- Cocoapods: Minimum Cocoapods version 1.5
-- Carthage: No minimum version is required
+- Cocoapods: Cocoapods 1.5 or higher
+- Carthage: Carthage 0.30.0 or higher
 
 ## Dependencies (latest v2.x)
 

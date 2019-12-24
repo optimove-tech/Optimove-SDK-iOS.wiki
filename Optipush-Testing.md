@@ -30,7 +30,5 @@ Use this for both iOS & Android testing.
 
 ## Test Optipush using your Optimove instance
 
-Stay tuned for our how-to guide 
-
->- The above `startTestMode` must be implemented in your code for testing Optipush using your **Optimove instance**
+The above `startTestMode` must be implemented in your code for testing Optipush using your **Optimove instance**
 

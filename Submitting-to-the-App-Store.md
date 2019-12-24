@@ -1,3 +1,5 @@
+# IDFA (IDentifier For Advertisers)
+
 The Optimove SDK collects the user's IDFA (IDentifier For Advertisers). Our implementation complies with the usage limitations of the Advertising Identifier and the Limited Ad Tracking settings.
 As the owner of the submitted app, you must acknowledge that you know that the version you submit collects this identifier and follows all the needed guidelines.
 During the submission process, please tick the following checkboxes:

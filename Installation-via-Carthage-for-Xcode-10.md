@@ -1,4 +1,4 @@
-The instruction is written for Xcode 10.  
+The instruction is written for Xcode 10.
 
 1. If you haven't already, install [Carthage](https://github.com/Carthage/Carthage#installing-carthage)
 
@@ -8,8 +8,8 @@ The instruction is written for Xcode 10.
     github "optimove-tech/Optimove-SDK-iOS"
     ```
 
-3. Run `carthage update`. 
- 
+3. Run `carthage update`.
+
 4. Choose a target for adding Optimove in an Xcode project.
 
 5. Add the SDK to ***Linked Frameworks and Libraries*** by dragging the new components from `Carthage/Build/iOS` and `Carthage/Build/iOS/Static`, or selecting through UI.
@@ -46,8 +46,8 @@ The instruction is written for Xcode 10.
     $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/OptimoveNotificationServiceExtension.framework
     ```
 
-[![carthage-copy-framework-phase.png](https://i.postimg.cc/43C2Pm75/carthage-copy-framework-phase.png)](https://postimg.cc/qNLGMBGh)
- 
+![Carthage copy-frameworks](images/carthage-copy-frameworks.png)
+
 > - Note that you shouldn't add the OptimoveSDK and all Firebase frameworks to the Carthage build phase (`copy-frameworks`). The frameworks include static libraries that are linked at build time. More about [Firebase Carthage](https://github.com/firebase/firebase-ios-sdk/blob/master/Carthage.md).
 > - Additionally can verify Firebase dependency components installation [here](https://github.com/firebase/firebase-ios-sdk/blob/master/Carthage.md).
 

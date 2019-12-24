@@ -4,24 +4,26 @@
 
 [Prerequisites](Prerequisites)
 
-[Initializing the SDK](Initializing%20the%20SDK)
+[Initializing the SDK](Initializing-the-SDK)
 
-[Managing environments](Managing%20environments)
+[Managing environments](Managing-environments)
 
-[Tracking screen visits](Tracking%20screen%20visits)
+[Tracking screen visits](Tracking-screen-visits)
 
-[Customer stitching prerequisite](Customer%20stitching%20prerequisite)
+[Customer stitching prerequisite](Customer-stitching-prerequisite)
 
-[Tracking customers](Tracking%20customers)
+[Tracking customers](Tracking-customers)
 
-[Submitting to the App Store](Submitting%20to%20the%20App%20Store)
+[Submitting to the App Store](Submitting-to-the-App-Store)
 
 ## Advanced Setup
 
-[Tracking custom events](Tracking%20custom%20events)
+[Tracking custom events](Tracking-custom-events)
 
 # Optipush
 
-[Setup](Optipush%20-%20Setup)
+[Setup](Optipush-Setup)
 
-[Testing](Optipush%20-%20Testing)
+[Testing](Optipush-Testing)
+
+[Deep links](Optipush-Deep-links)

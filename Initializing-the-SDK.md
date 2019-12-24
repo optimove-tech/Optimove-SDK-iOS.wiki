@@ -93,5 +93,4 @@ To setup Capabilities, open the **Capabilities** page for your Application's App
 2. Enable the `Remote Notifications` capability within `Background Modes`
 3. Enable the `App Groups` capability and add the following group: `group.<YOUR_APP_BUNDLE_ID>.optimove`
 
-[![Screen-Shot-2019-07-22-at-19-19-39.png](https://i.postimg.cc/dDMZ9mRd/Screen-Shot-2019-07-22-at-19-19-39.png)](https://postimg.cc/2Lw5kWK8)
-[![Screen-Shot-2019-07-22-at-19-20-06.png](https://i.postimg.cc/wv7SXhj9/Screen-Shot-2019-07-22-at-19-20-06.png)](https://postimg.cc/cgG9Zt3z)
+![Capabilities](images/capabilities.png)
