@@ -8,7 +8,7 @@ In order to enable Optimove to track the push notifications, you'll need to add 
 
 1. Select `File > New > Target` on XCode
 2. Select the Notification Service Extension target from the `iOS > Application` section
-[![Screen-Shot-2019-07-10-at-17-01-44.png](https://i.postimg.cc/05Xh9MH9/Screen-Shot-2019-07-10-at-17-01-44.png)](https://postimg.cc/6TRM03XP)
+[![Adding Notification Extension Service template](images/add-nse.png)](images/add-nse.png)
 3. Click `Next`
 4. Specify a name for your extension
 5. Click `Finish`
