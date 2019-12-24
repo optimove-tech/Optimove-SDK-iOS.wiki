@@ -38,6 +38,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
+> Make sure that you’re calling the following code EVERY time the app runs. Apps need to re-register with APNs as device tokens can change arbitrarily .
+
+```swift
+UIApplication.shared.registerForRemoteNotifications()
+```
+
 ## 3. Optional: Direct Firebase SDK dependency
 
 If you already using the Firebase SDK, you must initialize your `FirebaseApp` before initializing our SDK by calling `FirebaseApp.configure()` before `Optimove.configure(for:)`
@@ -83,6 +89,12 @@ func application(_ application: UIApplication,
                     didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
     Optimove.shared.application(didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
 }
+```
+
+> Make sure that you’re calling the following code EVERY time the app runs. Apps need to re-register with APNs as device tokens can change arbitrarily .
+
+```swift
+UIApplication.shared.registerForRemoteNotifications()
 ```
 
 ## 5. Setting up Capabilities
