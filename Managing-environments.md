@@ -1,5 +1,5 @@
-# Enabling Staging Environment
+# Enabling Debug logging
 
-You can enable debug logging by passing `-optimove-debug-enabled` argument on the app launch.
+You can enable OptimoveSDK's debug logging bypassing `-optimove-debug-enabled` argument on the app launch.
 
 ![argument on launch](images/argument-on-launch.png)
