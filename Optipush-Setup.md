@@ -2,9 +2,15 @@
 
 ## 1. Optional: Add `Notification Service Extension` Target
 
-If you already have Notification Service Extension target, please skip this section.
+If you already have the Notification Service Extension (NSE) target, please skip this section. But before, please, pass through the checklist:
 
-In order to enable Optimove to track the push notifications, you'll need to add a `Notification Service Extension` to your project. This app extension creates a process that handles incoming Push Notifications manipulation. To add this extension to your app please follow the steps below:
+1. Each App-target has its own NSE-target. Do not share NSE targets.
+2. Each App-target's `Embed App Extension` should contain a link to a relevant NSE.
+3. The NSE `code-base` could be shared.
+4. The NSE `entitlements` could be shared.
+5. The NSE `info.plist` could be shared.
+
+In order to enable Optimove to track the push notifications, you'll need to add a `Notification Service Extension` to your project for each App-target. This app extension creates a process that handles incoming Push Notifications manipulation. To add this extension to your app please follow the steps below:
 
 1. Select `File > New > Target` on XCode
 2. Select the Notification Service Extension target from the `iOS > Application` section
@@ -32,6 +38,8 @@ target 'NotificationExtension' do # Your new extension target
   pod 'OptimoveNotificationServiceExtension', '~> 2.0'
 end
 ```
+
+Repeat those steps for each App-target in the your project.
 
 > **Important Note**:
 >
