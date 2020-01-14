@@ -143,6 +143,11 @@ import UserNotifications
         Optimove.configure(for: tenantInfo)
 
         UNUserNotificationCenter.current().delegate = self
+
+        UNUserNotificationCenter.current().requestAuthorization(options: options) { (granted, error) in
+          Optimove.shared.didReceivePushAuthorization(fromUserNotificationCenter: granted)
+        }
+
         return true
     }
 
