@@ -132,7 +132,7 @@ import UIKit
 import OptimoveSDK
 import UserNotifications
 
-@UIApplicationMain class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+@UIApplicationMain class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -146,8 +146,28 @@ import UserNotifications
         return true
     }
 
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Optimove.shared.application(didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
+    }
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter,
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        // Error handling implementation.
+    }
+
+    func application(
+        _ application: UIApplication,
+        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+        fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+        ) {
+        if !Optimove.shared.didReceiveRemoteNotification(userInfo: userInfo, didComplete: completionHandler) {
+            completionHandler(.newData)
+        }
+    }
+}
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+
+  func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
         let isHandledByOptimove = Optimove.shared.didReceive(response: response, withCompletionHandler: completionHandler)
@@ -164,9 +184,6 @@ import UserNotifications
         // The notification didn't originate from Optimove's servers, so the app must handle it. Below is the default implementation
         completionHandler([.alert, .badge, .sound])
     }
-
-    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        Optimove.shared.application(didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
-    }
 }
+
 ```
