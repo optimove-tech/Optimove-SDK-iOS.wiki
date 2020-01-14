@@ -146,19 +146,19 @@ import UserNotifications
         return true
     }
 
-    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    func application(_ application: UIApplication, 
+                     didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Optimove.shared.application(didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
     }
 
-    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+    func application(_ application: UIApplication, 
+                     didFailToRegisterForRemoteNotificationsWithError error: Error) {
         // Error handling implementation.
     }
 
-    func application(
-        _ application: UIApplication,
-        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
-        fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
-        ) {
+    func application(_ application: UIApplication,
+                     didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+                     fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         if !Optimove.shared.didReceiveRemoteNotification(userInfo: userInfo, didComplete: completionHandler) {
             completionHandler(.newData)
         }
@@ -168,8 +168,8 @@ import UserNotifications
 extension AppDelegate: UNUserNotificationCenterDelegate {
 
   func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                didReceive response: UNNotificationResponse,
-                                withCompletionHandler completionHandler: @escaping () -> Void) {
+                              didReceive response: UNNotificationResponse,
+                              withCompletionHandler completionHandler: @escaping () -> Void) {
         let isHandledByOptimove = Optimove.shared.didReceive(response: response, withCompletionHandler: completionHandler)
         if isHandledByOptimove { return }
         // The notification didn't originate from Optimove's servers, so the app must handle it. Below is the default implementation
