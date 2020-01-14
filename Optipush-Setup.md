@@ -164,5 +164,9 @@ import UserNotifications
         // The notification didn't originate from Optimove's servers, so the app must handle it. Below is the default implementation
         completionHandler([.alert, .badge, .sound])
     }
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Optimove.shared.application(didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
+    }
 }
 ```
