@@ -23,7 +23,7 @@ Optimove.shared.setUserId("<MY_SDK_ID>")
 Optimove.shared.registerUser(sdkId: "<MY_SDK_ID>", email: "<MY_EMAIL>")
 ```
 
-> **Important Note:** The SDK blocks multiple calls with the same `SDK ID` and/or `Email`, so it's perfectly safe to call `setUserId`/`registerUser` every time the app starts.
+> **Important Note:** We highly recommend apps to send the SDK the `SDK ID` **every time** the app starts. It increases the chances of successful tracking of already existing end users. The SDK blocks multiple calls with the same `SDK ID` and/or `Email`, so it's perfectly safe to call `setUserId`/`registerUser` every time the app starts.
 
 ## Encrypting SDK ID
 
