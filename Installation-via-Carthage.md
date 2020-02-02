@@ -16,26 +16,20 @@
 
 > Please, do not add `OptimoveNotificationServiceExtension.framework` to your Notification Service Extension. Instead, add this framework to the hosted/main app and double-check that `LD_RUNPATH_SEARCH_PATHS` of your Notification Service Extension contains `@executable_path/../../Frameworks`.
 
-6. Since OptimoveSDK uses [Firebase](https://github.com/firebase/firebase-ios-sdk) dependencies, you will find a lot of implicitly added dependencies from Google. Make sure that all of them marked as `Do not Embed` because they are static frameworks.
-
-- 6.1 [Delete Firebase.framework](https://github.com/firebase/firebase-ios-sdk/issues/911#issuecomment-372455235) from **Frameworks, Libraries, and Embedded Content**.
-
 An example list of the added dependencies:
 ![The list of frameworks](images/frameworks.png)
 
-7. Add the `-ObjC` flag to `OTHER_LDFLAGS` in **Build Settings** for the **App** target.
+6. Add a ***New Copy Files Phase*** for the **App** target's ***Build Phases***, name it `Carthage`.
 
-8. Add a ***New Copy Files Phase*** for the **App** target's ***Build Phases***, name it `Carthage`.
-
-- 8.1. Add shell script to the Carthage's `copy-framework` phase:
+- 6.1. Add shell script to the Carthage's `copy-framework` phase:
 
     ``` bash
         /usr/local/bin/carthage copy-frameworks
     ```
 
-9. On this step, you could use separated lines for input/output files, but for this tutorial, we will describe a list file. Create `.xcfilelist` files according to steps `9.1` and `9.2`. Or use already prepared `.xcfilelist` files from [source](https://github.com/optimove-tech/Optimove-SDK-iOS-Source-Code).
+7. On this step, you could use separated lines for input/output files, but for this tutorial, we will describe a list file. Create `.xcfilelist` files according to steps `9.1` and `9.2`. Or use already prepared `.xcfilelist` files from [source](https://github.com/optimove-tech/Optimove-SDK-iOS-Source-Code).
 
-- 9.1. Add an `input.xcfilelist` file path under ***Input Files Lists***. File has to contain:
+- 7.1. Add an `input.xcfilelist` file path under ***Input Files Lists***. File has to contain:
 
     ``` bash
     $(SRCROOT)/Carthage/Build/iOS/MatomoTracker.framework
@@ -43,7 +37,7 @@ An example list of the added dependencies:
     $(SRCROOT)/Carthage/Build/iOS/OptimoveNotificationServiceExtension.framework
     ```
 
-- 9.2. Add an `output.xcfilelist` file path under ***Output Files Lists***. File has to contain:
+- 7.2. Add an `output.xcfilelist` file path under ***Output Files Lists***. File has to contain:
 
     ``` bash
     $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MatomoTracker.framework
@@ -53,10 +47,7 @@ An example list of the added dependencies:
 
 ![Carthage copy-frameworks](images/carthage-copy-frameworks.png)
  
-> - Note that you shouldn't add the OptimoveSDK and all Firebase frameworks to the Carthage build phase (`copy-frameworks`). The frameworks include static libraries that are linked at build time. More about [Firebase Carthage](https://github.com/firebase/firebase-ios-sdk/blob/master/Carthage.md).
-> - Additionally can verify Firebase dependency components installation [here](https://github.com/firebase/firebase-ios-sdk/blob/master/Carthage.md).
-
-> - Additionally can verify Firebase dependency components installation [here](https://github.com/firebase/firebase-ios-sdk/blob/master/Carthage.md).
+> - Note that you shouldn't add the OptimoveSDK to the Carthage build phase (`copy-frameworks`). The framework include static library that are linked at build time
 
 > **Important Note**:
 > Use the `~>` operator to get the latest, backward-compatible, Optimove SDK seamlessly. Every time you'd run `cart update`, you'll get the latest stable version.

@@ -13,10 +13,6 @@
 - Cocoapods: Cocoapods 1.5 or higher
 - Carthage: Carthage 0.30.0 or higher
 
-## Dependencies (latest v2.x)
-
-- Minimum FirebaseMessaging version 4.0
-
 ## Prerequisites
 
 Send the follow details to Optimove Product Integration team in order to receive your Optimove Mobile SDK configuration details.
