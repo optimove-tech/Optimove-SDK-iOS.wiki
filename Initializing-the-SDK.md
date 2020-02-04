@@ -14,6 +14,8 @@ Optimove SDK provides frameworks:
 
 [Carthage](Installation-via-Carthage)
 
+[SwiftPM](Installation-via-SPM)
+
 ## 2. Adding Optimove SDK Details
 
 You will receive from Optimove Product Integration team the following details to add to your SDK initialization:
