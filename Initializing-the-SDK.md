@@ -14,6 +14,8 @@ Optimove SDK provides frameworks:
 
 [Carthage](Installation-via-Carthage)
 
+[SwiftPM](Installation-via-SPM)
+
 ## 2. Adding Optimove SDK Details
 
 You will receive from Optimove Product Integration team the following details to add to your SDK initialization:
@@ -44,32 +46,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 UIApplication.shared.registerForRemoteNotifications()
 ```
 
-## 3. Optional: Direct Firebase SDK dependency
-
-If you already using the Firebase SDK, you must initialize your `FirebaseApp` before initializing our SDK by calling `FirebaseApp.configure()` before `Optimove.configure(for:)`
-Note: Failing to add this function when you are already using your own Firebase SDK will cause unexpected behavior, as well as crashes.
-
-See code snippet example below:
-
-```swift
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-        //Add this "before" Optimove.configure(for: info) - a must
-        FirebaseApp.configure()
-
-        // Initialize the Optimove SDK
-        let info = OptimoveTenantInfo(tenantToken: "<YOUR_TENANT_TOKEN>",configName:"<YOUR_CONFIG_NAME>")
-        Optimove.configure(for: info)
-
-        // Mandatory Remote Notification Registration
-        UIApplication.shared.registerForRemoteNotifications()
-    }
-
-}
-```
-
-## 4. AppDelegate Callbacks Forwarding
+## 3. AppDelegate Callbacks Forwarding
 
 In order to forward the AppDelegate Callbacks, inside your `AppDelegate` class, locate/implement the following callbacks accordingly:
 
@@ -97,7 +74,7 @@ func application(_ application: UIApplication,
 UIApplication.shared.registerForRemoteNotifications()
 ```
 
-## 5. Setting up Capabilities
+## 4. Setting up Capabilities
 
 To setup Capabilities, open the **Capabilities** page for your Application's App Target as follows:
 
