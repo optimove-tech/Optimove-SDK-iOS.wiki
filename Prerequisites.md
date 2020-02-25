@@ -11,8 +11,8 @@
 ## Dependency Manager (optional)
 
 - Xcode 11 or higher
-- Cocoapods: Cocoapods 1.5 or higher
-- Carthage: Carthage 0.30.0 or higher
+- Cocoapods 1.5 or higher
+- Carthage 0.30.0 or higher
 
 ## Prerequisites
 
