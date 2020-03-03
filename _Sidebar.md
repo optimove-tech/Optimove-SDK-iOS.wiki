@@ -27,3 +27,5 @@
 [Testing](Optipush-Testing)
 
 [Deep links](Optipush-Deep-links)
+
+[Disable push campaigns](Optipush-Disable-push-campaign)

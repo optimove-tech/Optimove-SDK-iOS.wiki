@@ -21,3 +21,4 @@ In this guide we will discuss the steps necessary to implement the Optimove iOS 
 1. [Setup](wiki/Optipush-Setup)
 2. [Testing](wiki/Optipush-Testing)
 3. [Deep links](wiki/Optipush-Deep-links)
+4. [Disable push campaigns](wiki/Optipush-Disable-push-campaign)
