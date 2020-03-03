@@ -22,7 +22,7 @@ The instruction is written for Xcode 10.
         /usr/local/bin/carthage copy-frameworks
     ```
 
-7. On this step, you could use separated lines for input/output files, but for this tutorial, we will describe a list file. Create `.xcfilelist` files according to steps `9.1` and `9.2`. Or use already prepared `.xcfilelist` files from [source](https://github.com/optimove-tech/Optimove-SDK-iOS-Source-Code).
+7. On this step, you could use separated lines for input/output files, but for this tutorial, we will describe a list file. Create `.xcfilelist` files according to steps `7.1` and `7.2`. Or use already prepared `.xcfilelist` files from [source](https://github.com/optimove-tech/Optimove-SDK-iOS-Source-Code).
 
 - 7.1. Add an `input.xcfilelist` file path under ***Input Files Lists***. File has to contain:
 
