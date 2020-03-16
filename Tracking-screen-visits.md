@@ -12,7 +12,7 @@ To track which screens the user has visited in your app, call one of the overloa
 > - **screenTitle**: Represent the current scene
 > - **screenCategory**: (Optional) Adds the scene category it belongs to
 
-Example to report a screen title:
+Example:
 
 ```swift
 Optimove.shared.reportScreenVisit(
