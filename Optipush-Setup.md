@@ -1,5 +1,9 @@
 # Optipush: Receive and Handle Push Notifications
 
+## Prerequisite
+
+Optimove Project integration team will request from your an APNS .p8 file with a 10-character Key ID. More information on the [Apple official site](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/establishing_a_token-based_connection_to_apns).
+
 ## 1. Optional: Add `Notification Service Extension` Target
 
 If you already have the Notification Service Extension (NSE) target, please skip this section. But before, please, pass through the checklist:
