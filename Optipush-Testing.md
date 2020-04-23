@@ -1,1 +1,1 @@
-During the integration stage, you can test an Optipush push notification with your Optimove instance.
+During the integration stage, you can test an Optipush push notification within your **Optimove instance**.
