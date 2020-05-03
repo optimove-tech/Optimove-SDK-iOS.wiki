@@ -5,7 +5,7 @@ By default, push campaigns are enabled for each installation.
 To stop receiving push campaigns, call:
 
 ```swift
-OptimoveSDK.shared.disablePushCampaigns()
+Optimove.shared.disablePushCampaigns()
 ```
 
 ## Enable push campaigns
@@ -13,5 +13,5 @@ OptimoveSDK.shared.disablePushCampaigns()
 To enable it back, call:
 
 ```swift
-OptimoveSDK.shared.enablePushCampaigns()
+Optimove.shared.enablePushCampaigns()
 ```
