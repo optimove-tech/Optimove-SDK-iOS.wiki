@@ -1,9 +1,19 @@
+# Setup
+
 1. Add the OptimoveSDK dependency with [instruction](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app).
 
-    * 1.1 The main app should have dependencies:
-        * OptimoveSDK
-        * OptimoveCore
+2. The Main app should have dependencies:
+    * `OptimoveSDK`
+    * `OptimoveNotificationServiceExtension`
 
-    * 1.2  The notification service extension app should have dependencies:
-        * OptimoveNotificationServiceExtension
-        * OptimoveCore
+3. The Notification Service Extension should have dependency:
+   * `OptimoveNotificationServiceExtension`
+
+## Important note
+
+In Notification Service Extension, under `BuildPhases` find `Embed Frameworks` that contains `OptimoveNotificationServiceExtension` and change:
+
+* Destination to `Product Directory`
+* Subpath to `../../Frameworks`
+
+This is workaround to prevent an error `Invalid bundle. The bundle '*.appex' contains disallowed file 'Frameworks'.`
