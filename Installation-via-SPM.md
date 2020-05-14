@@ -13,12 +13,12 @@
 
 In Notification Service Extension:
 
-1. Under `BuildPhases` find `Embed Frameworks` that contains `OptimoveNotificationServiceExtension` and change:
+1. Under `Build Phases` find `Embed Frameworks` that contains `OptimoveNotificationServiceExtension` and change:
 
     * Destination to `Product Directory`
     * Subpath to `../../Frameworks`
 
-2. Under `Build setting`:
+2. Under `Build Setting`:
 
     * Add to `LD_RUNPATH_SEARCH_PATHS` the value `@executable_path/../../Frameworks`
 
