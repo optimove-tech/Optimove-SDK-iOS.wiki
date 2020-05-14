@@ -11,9 +11,15 @@
 
 ## Important note
 
-In Notification Service Extension, under `BuildPhases` find `Embed Frameworks` that contains `OptimoveNotificationServiceExtension` and change:
+In Notification Service Extension:
 
-* Destination to `Product Directory`
-* Subpath to `../../Frameworks`
+1. Under `BuildPhases` find `Embed Frameworks` that contains `OptimoveNotificationServiceExtension` and change:
+
+    * Destination to `Product Directory`
+    * Subpath to `../../Frameworks`
+
+2. Under `Build setting`:
+
+    * Add to `LD_RUNPATH_SEARCH_PATHS` the value `@executable_path/../../Frameworks`
 
 This is workaround to prevent an error `Invalid bundle. The bundle '*.appex' contains disallowed file 'Frameworks'.`
