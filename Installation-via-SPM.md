@@ -1,25 +1,25 @@
-# Setup
+# Embedding the `OptimoveSDK` and `OptimoveNotificationServiceExtension` in you app
 
-1. Add the `Optimove-SDK-iOS` dependency with [instruction](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app).
+1. Open your Xcode project or workspace.
+2. Add the `Optimove-SDK-iOS` dependency with [instruction](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app). And select:
 
-2. The Main app should have dependencies:
-    * `OptimoveSDK`
-    * `OptimoveNotificationServiceExtension`
+- OptimoveSDK
+- OptimoveNotificationServiceExtension
 
-3. The Notification Service Extension should have dependency:
-   * `OptimoveNotificationServiceExtension`
+3. Go to the `Build Phases` for the main app (.app).
+4. Add the `OptimoveSDK` and `OptimoveNotificationServiceExtension` frameworks to the `Link Binaries With Libraries` list.
+![Main build phases](images/spm-main-build-phases.png)
 
-## Important note
+5. Go to the `Build Phases` for the notification service extension target (.appex).
+6. Add the `OptimoveNotificationServiceExtension` framework to the `Link Binaries With Libraries` list.
+7. Delete the `Embed Frameworks` section.
+![Appex build phases](images/spm-nse-build-phases.png)
 
-In Notification Service Extension:
+8. Got to `General` for the notification service extension target (.appex).
+9. Verify that in the `Frameworks and Libraries` section the `OptimoveNotificationServiceExtension` framework has the status `Do Not Embed`.
+![Appex general](images/spm-nse-general.png)
 
-1. Under `Build Phases` find `Embed Frameworks` that contains `OptimoveNotificationServiceExtension` and change:
+10. Go to the `Build Settings` for the notification service extension.
+11. Add value `@executable_path/../../Frameworks` for the `LD_RUNPATH_SEARCH_PATHS` key.
 
-    * Destination to `Product Directory`
-    * Subpath to `../../Frameworks`
-
-2. Under `Build Setting`:
-
-    * Add to `LD_RUNPATH_SEARCH_PATHS` the value `@executable_path/../../Frameworks`
-
-This is workaround to prevent an error `Invalid bundle. The bundle '*.appex' contains disallowed file 'Frameworks'.`
+These settings must be satisfied to prevent an error `Invalid bundle. The bundle '*.appex' contains disallowed file 'Frameworks'`.
