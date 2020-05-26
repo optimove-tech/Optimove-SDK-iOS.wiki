@@ -62,12 +62,6 @@ func application(_ application: UIApplication,
 }
 ```
 
-> Make sure that you’re calling the following code EVERY time the app runs. Apps need to re-register with APNs as device tokens can change arbitrarily .
-
-```swift
-UIApplication.shared.registerForRemoteNotifications()
-```
-
 ## 4. Setting up Capabilities
 
 To setup Capabilities, open the **Capabilities** page for your Application's App Target as follows:
