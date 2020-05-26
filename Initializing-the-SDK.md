@@ -40,12 +40,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-> Make sure that you’re calling the following code EVERY time the app runs. Apps need to re-register with APNs as device tokens can change arbitrarily .
-
-```swift
-UIApplication.shared.registerForRemoteNotifications()
-```
-
 ## 3. AppDelegate Callbacks Forwarding
 
 In order to forward the AppDelegate Callbacks, inside your `AppDelegate` class, locate/implement the following callbacks accordingly:
