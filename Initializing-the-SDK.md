@@ -4,7 +4,7 @@ Optimove SDK provides frameworks:
 
 | Framework | Mach-O type | Allow app extension API only |
 | --- | --- | --- |
-| OptimoveSDK | static | disabled |
+| OptimoveSDK | dynamic | disabled |
 | OptimoveNotificationServiceExtension | dynamic | enabled |
 | OptimoveCore | dynamic | enabled |
 
