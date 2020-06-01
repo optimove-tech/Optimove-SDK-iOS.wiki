@@ -8,6 +8,8 @@ Optimove SDK provides frameworks:
 | OptimoveNotificationServiceExtension | dynamic | enabled |
 | OptimoveCore | dynamic | enabled |
 
+> Since version 3.0.0 the OptimoveSDK framework becomes a `dynamic` framework before it was a `static` framework.
+
 ## 1. Installation the Optimove SDK
 
 [Cocoapods](Installation-via-Cocoapods)
