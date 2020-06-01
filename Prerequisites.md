@@ -1,8 +1,6 @@
 ## Versioning
 
-> Optimove uses [semantic versioning](https://semver.org/), which means that each time you `pod update`, Optimove SDK will automatically get updated with any minor features, improvements and hot-fixes.
-
-- Latest Optimove major version ~> 2.0
+> Optimove uses [semantic versioning](https://semver.org/), which means that each time you `pod update`, Optimove SDK will automatically get updated with any minor features, improvements, and hot-fixes.
 
 ## iOS
 
@@ -16,7 +14,7 @@
 
 ## Prerequisites
 
-Send the follow details to Optimove Product Integration team in order to receive your Optimove Mobile SDK configuration details.
+Send the following details to the Optimove Product Integration team in order to receive your Optimove Mobile SDK configuration details.
 
 - ***Auth key***: With its Key ID in a P8 format
 - ***Bundle ID(s)***: If you are using multiple apps for development/testing purposes, please provide a list of all bundle IDs being used for all environments.
