@@ -12,7 +12,7 @@
 
 4. Choose a target for adding Optimove in an Xcode project.
 
-5. Add the SDK to **Frameworks, Libraries, and Embedded Content** by dragging the new components from `Carthage/Build/iOS` and `Carthage/Build/iOS/Static`, or selecting through UI.
+5. Add the SDK to **Frameworks, Libraries, and Embedded Content** by dragging the new components from `Carthage/Build/iOS`, or selecting through UI.
 
 > Please, do not add `OptimoveNotificationServiceExtension.framework` to your Notification Service Extension. Instead, add this framework to the hosted/main app and double-check that `LD_RUNPATH_SEARCH_PATHS` of your Notification Service Extension contains `@executable_path/../../Frameworks`.
 
