@@ -19,7 +19,7 @@
 An example list of the added dependencies:
 ![The list of frameworks](images/frameworks.png)
 
-6. Add a ***New Copy Files Phase*** for the **App** target's ***Build Phases***, name it `Carthage`.
+6. Add a ***New Run Script Phase*** for the **App** target's ***Build Phases***, name it `Carthage`.
 
 - 6.1. Add shell script to the Carthage's `copy-framework` phase:
 
