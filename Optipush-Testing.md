@@ -1,1 +1,2 @@
-During the integration stage, you can test an Optipush push notification within your **Optimove instance**.
+They can send the push test to their test iOS app, it doesn’t need to be available in the app store in order to test. 
+As long as the test app is configured in Optimove. They just need to make sure that the customer ID is available in their DB in order to be able to identify the user and send a test push notification. When using the `Send Test` notification, it will send to all devices that the user is logged in to.
