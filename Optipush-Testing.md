@@ -1,2 +1,6 @@
-They can send the push test to their test iOS app, it doesn’t need to be available in the app store in order to test. 
-As long as the test app is configured in Optimove. They just need to make sure that the customer ID is available in their DB in order to be able to identify the user and send a test push notification. When using the `Send Test` notification, it will send to all devices that the user is logged in to.
+You can send test push notifications to your apps without needing them to be deployed on an app marketplace.
+
+**Requirements:**
+* Your test app needs to be configured in Optimove
+* The customer ID must be available in your database in order to identify the test devices
+* Sending a test push notification will send a push notification to all devices the user associated with the particular customer ID is signed into
