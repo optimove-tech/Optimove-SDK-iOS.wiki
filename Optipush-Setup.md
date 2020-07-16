@@ -56,7 +56,7 @@ Open your Notification Service Extension's `General` settings tab. Make sure tha
 
 ## 3. Setting up Capabilities
 
-Open the **Capabilities** section of your Application's App Target and follow the steps below:
+Open the **Capabilities** section of your Notification Service Extension's Target and follow the steps below:
 
 1. Enable the `App Groups` capability and add the following group: `group.<YOUR_APP_TARGET_BUNDLE_ID>.optimove`
 ![App groups](images/app-group.png)
