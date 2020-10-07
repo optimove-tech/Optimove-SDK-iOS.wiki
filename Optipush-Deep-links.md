@@ -11,12 +11,15 @@ When an Optipush notification is sent with a deep link, it can be passed to the 
 Example code snippet:
 
 ```swift
-class ViewController: UIViewController, OptimoveDeepLinkCallback {
+class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
         Optimove.shared.register(deepLinkResponder: OptimoveDeepLinkResponder(self))
     }
+}
+
+extension ViewController: OptimoveDeepLinkCallback {
 
     func didReceive(deepLink: OptimoveDeepLinkComponents?) {
         guard let deepLink = deepLink else {
