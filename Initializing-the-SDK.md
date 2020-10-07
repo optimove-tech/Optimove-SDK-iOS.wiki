@@ -31,12 +31,8 @@ Call the SDK's initialization function from your `AppDelegate`'s `application(_:
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-        // Initialize the Optimove SDK
-        let info = OptimoveTenantInfo(tenantToken: "<YOUR_TENANT_TOKEN>", configName:"<YOUR_CONFIG_NAME>")
-        Optimove.configure(for: info)
-
-        // Register Remote Notification Registration - a must
-        UIApplication.shared.registerForRemoteNotifications()
+        let tenant = OptimoveTenantInfo(tenantToken: "<YOUR_TENANT_TOKEN>", configName:"<YOUR_CONFIG_NAME>")
+        Optimove.configure(for: tenant)
     }
 
 }
