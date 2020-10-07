@@ -62,10 +62,6 @@ func application(_ application: UIApplication,
 
 ## 4. Setting up Capabilities
 
-To setup Capabilities, open the **Capabilities** page for your Application's App Target as follows:
+You can skip this this section if you're using Optimove iOS SDK version equal or higher than 3.3.0.
 
-1. Enable the `Push Notifications` capability
-2. Enable the `Remote Notifications` capability within `Background Modes`
-3. Enable the `App Groups` capability and add the following group: `group.<YOUR_APP_BUNDLE_ID>.optimove`
-
-![Capabilities](images/capabilities.png)
+Otherwise, please, follow to [SDK setup capabilities](SDK-Setup-Capabilities).
