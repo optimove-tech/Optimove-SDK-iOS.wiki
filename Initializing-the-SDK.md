@@ -8,9 +8,9 @@ Optimove SDK provides frameworks:
 | OptimoveNotificationServiceExtension | dynamic | enabled |
 | OptimoveCore | dynamic | enabled |
 
-> Since version 3.0.0 the OptimoveSDK framework becomes a `dynamic` framework before it was a `static` framework.
+> Since version 3.0.0, the OptimoveSDK framework becomes a `dynamic` framework before it was a `static` framework.
 
-## 1. Installation the Optimove SDK
+## 1. Installation of the Optimove SDK
 
 [Cocoapods](Installation-via-Cocoapods)
 
@@ -20,9 +20,9 @@ Optimove SDK provides frameworks:
 
 ## 2. Adding Optimove SDK Details
 
-You will receive from Optimove Product Integration team the following details to add to your SDK initialization:
+You will receive from the Optimove Product Integration team the following details to add to your SDK initialization:
 
-- ***YOUR_OPTIMOVE_TENANT_TOKEN*** – Your unique SDK token in order to identify you from other SDKs
+- ***YOUR_OPTIMOVE_TENANT_TOKEN*** – Your unique SDK token to identify you from other SDKs
 - ***YOUR_OPTIMOVE_CONFIG_NAME*** – The mobile config used to store your app events
 
 Call the SDK's initialization function from your `AppDelegate`'s `application(_:didFinishLaunchingWithOptions:)` callback. Then make sure to register for remote notifications (mandatory step) by calling `UIApplication.shared.registerForRemoteNotifications()`. See code example below:
@@ -40,7 +40,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ## 3. AppDelegate Callbacks Forwarding
 
-In order to forward the AppDelegate Callbacks, inside your `AppDelegate` class, locate/implement the following callbacks accordingly:
+To forward the AppDelegate Callbacks inside your `AppDelegate` class, locate/implement the following callbacks accordingly:
 
 See code snippet example below:
 
@@ -62,6 +62,5 @@ func application(_ application: UIApplication,
 
 ## 4. Setting up Capabilities
 
-You can skip this this section if you're using Optimove iOS SDK version equal or higher than 3.3.0.
-
-Otherwise, please, follow to [SDK setup capabilities](SDK-Setup-Capabilities).
+If you are upgrading Optimove iOS SDK from version <= 3.2.0, you have to follow [SDK setup capabilities](SDK-Setup-Capabilities) to complete a migration from an AppGroup storage object to the shared defaults object.  
+Otherwise, you can skip this section if you're installing or upgrading the Optimove iOS SDK version equal to or higher than 3.3.0.
