@@ -56,9 +56,8 @@ Open your Notification Service Extension's `General` settings tab. Make sure tha
 
 ## 3. Setting up Capabilities
 
-You can skip this this section if you're using Optimove iOS SDK version equal or higher than 3.3.0.
-
-Otherwise, please, follow to [Optipush setup capabilities](Optipush-Setup-Capabilities).
+If you are upgrading Optimove iOS SDK from a version older than 3.3.0, you have to follow SDK setup capabilities to complete a migration from an AppGroup storage object to the shared defaults object.
+Otherwise, you can skip this section if you're installing or upgrading the Optimove iOS SDK version equal to or higher than 3.3.0.
 
 ## 4. Forward callbacks to the OptimoveNotificationServiceExtension SDK
 
