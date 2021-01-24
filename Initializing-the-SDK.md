@@ -62,5 +62,5 @@ func application(_ application: UIApplication,
 
 ## 4. Setting up Capabilities
 
-If you are upgrading Optimove iOS SDK from version <= 3.2.0, you have to follow [SDK setup capabilities](SDK-Setup-Capabilities) to complete a migration from an AppGroup storage object to the shared defaults object.  
+If you are upgrading Optimove iOS SDK from a version older than 3.3.0, you have to follow [SDK setup capabilities](SDK-Setup-Capabilities) to complete a migration from an AppGroup storage object to the shared defaults object.  
 Otherwise, you can skip this section if you're installing or upgrading the Optimove iOS SDK version equal to or higher than 3.3.0.
