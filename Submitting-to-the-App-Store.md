@@ -1,1 +1,1 @@
-The Optimove SDK **does not** collect the IDFA.
+Since version 3.3.0 the Optimove SDK **does not** collect the IDFA.
