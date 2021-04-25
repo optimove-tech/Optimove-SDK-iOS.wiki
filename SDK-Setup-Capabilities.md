@@ -1,6 +1,6 @@
 # Setting up Capabilities
 
-To setup Capabilities, open the **Capabilities** page for your Application's App Target as follows:
+To setup Capabilities, open the **Capabilities** page for App Target of your Main Application as follows:
 
 1. Enable the `Push Notifications` capability
 2. Enable the `Remote Notifications` capability within `Background Modes`
