@@ -23,3 +23,6 @@ In this guide we will discuss the steps necessary to implement the Optimove iOS 
 3. [Deep links](wiki/Optipush-Deep-links)
 4. [Disable push campaigns](wiki/Optipush-Disable-push-campaign)
 5. [iOS push channels](wiki/iOS-push-channels)
+
+### Migrations
+1. [Migration from 2.x to 3.x](Migration-guide-from-2.x-to-3.x)

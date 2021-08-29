@@ -29,3 +29,7 @@
 [Deep links](Optipush-Deep-links)
 
 [Disable push campaigns](Optipush-Disable-push-campaign)
+
+# Migration Guides
+
+[Migration from 2.x to 3.x](Migration-guide-from-2.x-to-3.x)
