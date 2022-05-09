@@ -16,13 +16,14 @@ In this guide we will discuss the steps necessary to implement the Optimove iOS 
 
 1. [Tracking custom events](wiki/Tracking-custom-events)
 
-## Optipush
+## Mobile Messaging
 
-1. [Setup](wiki/Optipush-Setup)
-2. [Testing](wiki/Optipush-Testing)
-3. [Deep links](wiki/Optipush-Deep-links)
-4. [Disable push campaigns](wiki/Optipush-Disable-push-campaign)
-5. [iOS push channels](wiki/iOS-push-channels)
+1. [Push Setup](push-setup)
+2. [Push Advanced Features](push-advanced)
+3. [In-App Messaging](in-app)
+4. [Deferred Deep Linking](deferred-deep-linking)
 
 ### Migrations
-1. [Migration from 2.x to 3.x](Migration-guide-from-2.x-to-3.x)
+
+1. [Migration from 3.x to 5.x](Migration-guide-from-3.x-to-5.x)
+2. [Migration from 2.x to 3.x](Migration-guide-from-2.x-to-3.x)

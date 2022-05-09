@@ -17,5 +17,5 @@
 
 - This SDK ID is also your Optimove's customer's unique identifier (e.g email address, or numeric id, or etc)
 - Your Optimove customer unique identifier is sent to Optimove on the daily customer transfer
-- Any SDK ID that does not correspond/match to your Optimove customer unique identifier (Customer ID) due to faulty / unrecognized SDK IDs will not be tracked 
+- Any SDK ID that does not correspond/match to your Optimove customer unique identifier (Customer ID) due to faulty / unrecognized SDK IDs will not be tracked
 - If you do not know your Optimove customer unique identifier, please contact your Optimove Point of Contact

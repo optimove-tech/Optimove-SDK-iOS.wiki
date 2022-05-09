@@ -20,16 +20,17 @@
 
 [Tracking custom events](Tracking-custom-events)
 
-# Optipush
+# Mobile Messaging
 
-[Setup](Optipush-Setup)
+[Push Setup](push-setup)
 
-[Testing](Optipush-Testing)
+[Push Advanced Features](push-advanced)
 
-[Deep links](Optipush-Deep-links)
+[In-App Messaging](in-app)
 
-[Disable push campaigns](Optipush-Disable-push-campaign)
+[Deferred Deep Linking](deferred-deep-linking)
 
 # Migration Guides
 
+[Migration from 3.x to 5.x](Migration-guide-from-3.x-to-5.x)
 [Migration from 2.x to 3.x](Migration-guide-from-2.x-to-3.x)

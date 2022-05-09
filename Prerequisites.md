@@ -14,15 +14,6 @@
 
 ## Prerequisites
 
-Send the following details to the Optimove Product Integration team in order to receive your Optimove Mobile SDK configuration details.
+In order to initialize the SDK you must provide credentials which can be retreived from your Mobile Marketing UI. To gain access to this, please make a request to the Optimove Product Integration team.
 
-- ***Auth key***: With its Key ID in a P8 format
-- ***Bundle ID(s)***: If you are using multiple apps for development/testing purposes, please provide a list of all bundle IDs being used for all environments.
-- ***Team ID***: You can find this at your Apple developer dashboard
-- ***App Store ID***: You can find this at AppStore Connect
-
-> **Important Note**: Optimove Mobile integration starts when your Optimove instance is in production.
-
-## Optimove SDK Demo Application
-
-1. [Example with Swift and Cocoapods](https://github.com/optimove-tech/Optimove-SDK-iOS/tree/master/Example)
+>**Important Note**: Optimove Mobile integration can begin as soon as you have received access to the Mobile Marketing UI, however tracking custom events and Track and Trigger functions require configuration with the Optimove Product Integration team.

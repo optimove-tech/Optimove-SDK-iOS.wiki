@@ -1,5 +1,5 @@
 # Enabling Debug logging
 
-By default, the Optimove SDK is printing only warning and errors. You can enable OptimoveSDK's debug logging bypassing `-optimove-debug-enabled` argument on the app launch. This argument will show debug logs only if you run the app from XCode.
+By default, the Optimove SDK will print only warnings and errors. You can enable the OptimoveSDK's debug logging by passing the `-optimove-debug-enabled` argument on app launch. This argument will show debug logs only if you run the app from XCode.
 
 ![argument on launch](images/argument-on-launch.png)
