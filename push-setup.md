@@ -10,7 +10,7 @@ In order to generate a P8 key for Apple services first access your account at `h
 
 Select 'Create a Key' and on the form 'Register a New Key' enter a meaningful name such as 'APNS Access Key' and check the 'Enable' checkbox for 'Apple Push Notifications service (APNs)', click 'Continue'.
 
-![Apple Developer - Register Key](/assets/setup/console/apns/register-key.png)
+![Apple Developer - Register Key](images/register-key.png)
 
 On the confirmation screen double check the APNs enablement is set then click 'Register'
 
@@ -19,8 +19,6 @@ On the final screen take note of your KeyID and download the key. Note that you 
 Downloading the key will save a `.p8` file with the access credentials.
 
 You now have all the details to configure your Mobile Messaging UI. Select your app, expand 'Messaging' in the left menu, select 'Configuration' and click the cog next to the Apple icon. Select APNs P8 and select your file, enter your other details and click 'Configure'.
-
-![Configuring APNs](/assets/user-guide/messaging/getting-started/push-configure-dialog.png)
 
 ## Configure your app capabilities and entitlements
 
