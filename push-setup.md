@@ -6,7 +6,7 @@ To integrate into your iOS project, you have to complete the following steps:
 
 In order to generate a P8 key for Apple services first access your account at `https://developer.apple.com/` and select 'Certificates, Identifiers & Profiles', then select 'Keys' on the left.
 
-![Apple Developer - Keys](/assets/setup/console/apns/apple-keys.png)
+![Apple Developer - Keys](/images/apple-keys.png)
 
 Select 'Create a Key' and on the form 'Register a New Key' enter a meaningful name such as 'APNS Access Key' and check the 'Enable' checkbox for 'Apple Push Notifications service (APNs)', click 'Continue'.
 
