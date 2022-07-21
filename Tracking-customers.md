@@ -6,7 +6,7 @@
 
 ## Stitching visitors to customers
 
-Once the user successfully creates an account, they become an recognized customer.  
+Once the user successfully creates an account, they become a recognized customer.  
 Use one of the following functions accordingly:
 
 - `setUserId` method and pass the `SDK ID` when an **"email address" is not** available:
@@ -29,7 +29,7 @@ Optimove.shared.registerUser(sdkId: "<MY_SDK_ID>", email: "<MY_EMAIL>")
 
 If you will be sending encrypted SDK ID, please follow the steps in [Reporting encrypted CustomerIDs](https://github.com/optimove-tech/Reporting-Encrypted-CustomerID)
 
-## Sending emails only to Identified Visitors (none customers)
+## Sending emails only to Identified Visitors (non customers)
 
 To send emails to users who are not customers, call the `setUserEmail` method accordingly:
 
@@ -39,3 +39,13 @@ Optimove.shared.setUserEmail(email: "<MY_EMAIL>")
 ```
 
 > **Important Note:** The SDK blocks multiple calls with the same `Email`, so it's perfectly safe to call `setUserEmail` every time the app starts.
+
+## Signing out of the app
+
+If your app provides a way for your user to sign out you can call:
+
+```
+Optimove.shared.signOutUser()
+```
+
+This will reset the device to its initial logged out state and any further events will return to the anonymous visitor ID.
