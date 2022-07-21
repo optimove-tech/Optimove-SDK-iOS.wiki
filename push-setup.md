@@ -38,3 +38,12 @@ Optimove.shared.pushRequestDeviceToken()
 
 This will prompt the user to accept push notifications with the badge, alert, and sound settings. When the user accepts, the Optimove SDK will store the push token.
 
+## Opt-out of Push Notifications
+
+If at a later stage the user wishes to opt out from push notifications without blocking them via the Notification Center Optimove provides a convenience method:
+
+```swift
+Optimove.shared.pushUnregister()
+```
+
+This will mark the token as soft-deleted in Optimove to allow for easy re-enabling later.
