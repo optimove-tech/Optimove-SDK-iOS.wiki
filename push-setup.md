@@ -1,6 +1,6 @@
 ## Configuration & Integration
 
-To integrate into your iOS project, you have to complete the following steps:
+For implementing our mobile push channel, please ensure that the [Basic Setup](https://github.com/optimove-tech/Optimove-SDK-iOS/wiki#basic-setup) steps have been completed to add the SDK to your app. Once completed, follow the instructions below to finish the required setup for mobile push.
 
 ## Generate credentials
 
