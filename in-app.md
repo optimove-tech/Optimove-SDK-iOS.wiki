@@ -4,7 +4,7 @@ To integrate In-App messaging you only need to configure the SDK to enable the f
 
 ```swift
 let cfg = OptimoveConfigBuilder(optimoveCredentials: "<YOUR_OPTIMOVE_CREDENTIALS>", optimobileCredentials: "<YOUR_OPTIMOVE_MOBILE_CREDENTIALS>")
-    .enableInAppMessaging(OptimoveConfig.InAppConsentStrategy.AUTO_ENROLL)
+    .enableInAppMessaging(inAppConsentStrategy: InAppConsentStrategy.autoEnroll)
     .build()
 Optimove.initialize(config: cfg)
 ```
@@ -17,7 +17,7 @@ If you would like your users to opt-in to receive In-App messages you can config
 
 ```swift
 let cfg = OptimoveConfigBuilder(optimoveCredentials: "<YOUR_OPTIMOVE_CREDENTIALS>", optimobileCredentials: "<YOUR_OPTIMOVE_MOBILE_CREDENTIALS>")
-    .enableInAppMessaging(OptimoveConfig.InAppConsentStrategy.EXPLICIT_BY_USER)
+    .enableInAppMessaging(inAppConsentStrategy: InAppConsentStrategy.explicitByUser)
     .build()
 Optimove.initialize(config: cfg)
 
@@ -33,7 +33,7 @@ If you want to handle deep-links with custom data payloads as part of an In-App 
 
 ```swift
 let cfg = OptimoveConfigBuilder(optimoveCredentials: "<YOUR_OPTIMOVE_CREDENTIALS>", optimobileCredentials: "<YOUR_OPTIMOVE_MOBILE_CREDENTIALS>")
-    .enableInAppMessaging(OptimoveConfig.InAppConsentStrategy.AUTO_ENROLL)
+    .enableInAppMessaging(inAppConsentStrategy: InAppConsentStrategy.autoEnroll)
     .setInAppDeepLinkHandler(inAppDeepLinkHandlerBlock: { buttonPress in
         let deepLink = buttonPress.deepLinkData
         let messageData = buttonPress.messageData
