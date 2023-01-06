@@ -36,6 +36,62 @@ Note, Eddystone beacon detection on iOS has limitations. For example, many of Co
 
 ### Location tracking
 
-There are multiple ways to achieve location tracking. The code samples below serve as an approximate example to get you started. They are _not_ a working solution.
+The code samples below serve as an approximate example to get you started. They are _not_ a working solution. You should tweak requesting authorisation permission, settings and other according to your needs.
 
+```swift
+import UIKit
+import CoreData
+import OptimoveSDK
+import CoreLocation
+
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate, CLLocationManagerDelegate {
+   
+    private var lm: CLLocationManager? = nil
+    public func startLocationTracking() {
+        self.setupLocationMonitoring();
+        
+        if let manager = self.lm {
+            let status: CLAuthorizationStatus = manager.authorizationStatus
+            
+            if (CLAuthorizationStatus.notDetermined == status){
+                manager.requestAlwaysAuthorization()
+            }
+        }
+    }
+
+    private func setupLocationMonitoring() {
+        let lm = CLLocationManager();
+        lm.allowsBackgroundLocationUpdates = true
+        lm.pausesLocationUpdatesAutomatically = false;
+        lm.delegate = self
+        
+        let status: CLAuthorizationStatus = lm.authorizationStatus
+        if (CLAuthorizationStatus.authorizedAlways == status || CLAuthorizationStatus.authorizedWhenInUse == status) {
+            self.startLocationMonitoring()
+        }
+        
+        self.lm = lm
+    }
+    
+    private func startLocationMonitoring(){
+        if (CLLocationManager.significantLocationChangeMonitoringAvailable()) {
+            self.lm?.startMonitoringSignificantLocationChanges()
+        }
+    }
+    
+    private func locationManager(manager: CLLocationManager!, didChangeAuthorizationStatus status: CLAuthorizationStatus) {
+        if (status == CLAuthorizationStatus.authorizedAlways) {
+            self.startLocationMonitoring();
+        }
+    }
+
+    private func locationManager(manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        for loc in locations {
+            Optimove.shared.sendLocationUpdate(location: loc);
+        }
+    }
+}
+
+```
 
