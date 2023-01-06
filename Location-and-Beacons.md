@@ -49,43 +49,40 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CLLocationManagerDelegate
    
     private var lm: CLLocationManager? = nil
     public func startLocationTracking() {
-        self.setupLocationMonitoring();
-        
-        if let manager = self.lm {
-            let status: CLAuthorizationStatus = manager.authorizationStatus
-            
-            if (CLAuthorizationStatus.notDetermined == status){
-                manager.requestAlwaysAuthorization()
-            }
-        }
-    }
-
-    private func setupLocationMonitoring() {
         let lm = CLLocationManager();
         lm.pausesLocationUpdatesAutomatically = false;
         lm.delegate = self
+        self.lm = lm
         
         let status: CLAuthorizationStatus = lm.authorizationStatus
         if (CLAuthorizationStatus.authorizedAlways == status || CLAuthorizationStatus.authorizedWhenInUse == status) {
             self.startLocationMonitoring()
         }
-        
-        self.lm = lm
-    }
-    
-    private func startLocationMonitoring(){
-        if (CLLocationManager.significantLocationChangeMonitoringAvailable()) {
-            self.lm?.startMonitoringSignificantLocationChanges()
+        else{
+            lm.requestAlwaysAuthorization()
         }
+        
+    }
+
+    private func startLocationMonitoring(){
+        self.lm!.startUpdatingLocation()
     }
     
-    private func locationManager(manager: CLLocationManager!, didChangeAuthorizationStatus status: CLAuthorizationStatus) {
+    @available(iOS, deprecated: 14.0)
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
         if (status == CLAuthorizationStatus.authorizedAlways) {
             self.startLocationMonitoring();
         }
     }
-
-    private func locationManager(manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+    
+    @available(iOS 14.0, *)
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager){
+        if (manager.authorizationStatus == CLAuthorizationStatus.authorizedAlways) {
+            self.startLocationMonitoring();
+        }
+    }
+    
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         for loc in locations {
             Optimove.shared.sendLocationUpdate(location: loc);
         }
