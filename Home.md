@@ -15,6 +15,7 @@ In this guide we will discuss the steps necessary to implement the Optimove iOS 
 ### Advanced Setup
 
 1. [Tracking custom events](wiki/Tracking-custom-events)
+2. [Location and Beacons](Location-and-Beacons)
 
 ## Mobile Messaging
 
