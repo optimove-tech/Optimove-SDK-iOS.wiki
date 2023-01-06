@@ -62,7 +62,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CLLocationManagerDelegate
 
     private func setupLocationMonitoring() {
         let lm = CLLocationManager();
-        lm.allowsBackgroundLocationUpdates = true
         lm.pausesLocationUpdatesAutomatically = false;
         lm.delegate = self
         
