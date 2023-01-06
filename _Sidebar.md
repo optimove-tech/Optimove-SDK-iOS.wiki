@@ -19,6 +19,7 @@
 ## Advanced Setup
 
 [Tracking custom events](Tracking-custom-events)
+
 [Location and Beacons](Location-and-Beacons)
 
 # Mobile Messaging
