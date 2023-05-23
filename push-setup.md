@@ -18,7 +18,7 @@ On the final screen take note of your KeyID and download the key. Note that you 
 
 Downloading the key will save a `.p8` file with the access credentials.
 
-You now have all the details to configure your Mobile Messaging UI. Select your app, expand 'Messaging' in the left menu, select 'Configuration' and click the cog next to the Apple icon. Select APNs P8 and select your file, enter your other details and click 'Configure'.
+You now have all the details to configure your Mobile push channel. Access your Optimove dashboard and select 'Settings' then under the 'OptiMobile' section, select 'Mobile Push Config' and click the cog next to the Apple icon. Select APNs P8 and select your file, enter your other details and click 'Configure'.
 
 ## Configure your app capabilities and entitlements
 
