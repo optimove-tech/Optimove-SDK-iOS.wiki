@@ -134,6 +134,8 @@ let url = items[0].getImageUrl(width: 200);
 
 ## Controlling In-app Message Display
 
+> SDK version 5.3.0+
+
 It is possible to temporarily pause & resume in-app message display. This can be useful to prevent in-apps showing on particular screens in your app or interrupting full-screen experiences.
 
 There are two in-app display modes defined:
