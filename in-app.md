@@ -4,7 +4,7 @@ To integrate In-App messaging you only need to configure the SDK to enable the f
 
 ```swift
 let cfg = OptimoveConfigBuilder(optimoveCredentials: "<YOUR_OPTIMOVE_CREDENTIALS>", optimobileCredentials: "<YOUR_OPTIMOVE_MOBILE_CREDENTIALS>")
-    .enableInAppMessaging(inAppConsentStrategy: InAppConsentStrategy.autoEnroll)
+    .enableInAppMessaging(inAppConsentStrategy: .autoEnroll)
     .build()
 Optimove.initialize(config: cfg)
 ```
@@ -55,8 +55,10 @@ To retrieve a list of messages from the user's inbox and present the first in th
 
 ```swift
 let inboxItems = OptimoveInApp.getInboxItems()
-OptimoveInApp.presentInboxMessage(item: inboxItems[0])
+let result = OptimoveInApp.presentInboxMessage(item: inboxItems[0])
 ```
+
+> Note that if in-app message display is [paused](#controlling-in-app-message-display) then inbox items will not be presented and will instead return the status `.PAUSED` to allow your app to handle the condition.
 
 ### Mark as read
 
@@ -129,3 +131,45 @@ let url = inboxItems[0].getImageUrl();
 // Get URL to a 200px wide image
 let url = items[0].getImageUrl(width: 200);
 ```
+
+## Controlling In-app Message Display
+
+It is possible to temporarily pause & resume in-app message display. This can be useful to prevent in-apps showing on particular screens in your app or interrupting full-screen experiences.
+
+There are two in-app display modes defined:
+
+- `automatic` (the default): in-app messages are shown as soon as eligible
+- `paused`: in-app messages may be queued for display, but not shown to the user
+
+If display is paused, and then set to automatic, display is considered 'resumed' and any messages queued whilst the display was paused will be shown to the user as normal.
+
+### Setting the display mode
+
+You can use the following APIs to manipulate the in-app display mode:
+
+```swift
+OptimoveInApp.setDisplayMode(mode: .paused)
+OptimoveInApp.setDisplayMode(mode: .automatic)
+OptimoveInApp.getDisplayMode()
+```
+
+Changing display mode whilst an in-app message is showing will take effect once the current message is closed.
+
+Attempting to present an inbox item whilst display is paused will return a status enum indicating that display is paused, and the item is not presented.
+
+### Setting a default display mode
+
+If you don't want in-app messages to show whilst your app is loading, you can use the following configuration option to pause in-app display by default:
+
+```swift
+let cfg = OptimoveConfigBuilder(optimoveCredentials: "<YOUR_OPTIMOVE_CREDENTIALS>", optimobileCredentials: "<YOUR_OPTIMOVE_MOBILE_CREDENTIALS>")
+    .enableInAppMessaging(inAppConsentStrategy: .autoEnroll, defaultDisplayMode: .paused)
+    .build()
+```
+
+Then, when you are ready to resume display, you can set the mode to automatic:
+
+```swift
+OptimoveInApp.setDisplayMode(mode: .automatic)
+```
+
