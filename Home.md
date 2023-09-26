@@ -24,6 +24,9 @@ In this guide we will discuss the steps necessary to implement the Optimove iOS 
 3. [In-App Messaging](in-app)
 4. [Deferred Deep Linking](deferred-deep-linking)
 
+> **NOTE**:
+To unlock these capabilities, you will need to have added the relevant OptiMobile channels to your Optimove package. If you can’t see this feature in your Optimove instance, contact your CSM to find out more.
+
 ### Migrations
 
 1. [Migration from 3.x to 5.x](Migration-guide-from-3.x-to-5.x)
