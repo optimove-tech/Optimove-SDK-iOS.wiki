@@ -56,7 +56,7 @@ For push delivery tracking, dismissed tracking and badges to work correctly you 
 
 1. Set up a Notification Service Extension as described above
 2. Add the `App Groups` capability to your App and Notification Service Extension targets
-3. Set group to `group.{your.bundle.identifier}.optimove` for both targets
+3. Set group to `group.{your.app.target.bundle.identifier}.optimove` for both targets
 
 > Note that due to iOS limitations badge is not set when app is in the foreground
 
@@ -103,3 +103,7 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 ```
 
 Note if you set a title & message then a notification will be shown to the user. If you want the push to be silent, don't set a title or message when sending.
+
+## Troubleshooting
+
+If notification service extension is not working correctly (e.g. notification pictures are not showing), make sure you have correctly set up app groups as described above.
