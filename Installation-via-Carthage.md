@@ -1,12 +1,10 @@
-> This instruction is written for Xcode 11. If you are using Xcode 10, please, use another [instruction](Installation-via-Carthage-for-Xcode-10).
-
 1. If you haven't already, install [Carthage](https://github.com/Carthage/Carthage#installing-carthage)
 
 2. Create or update a Cartfile:
 
-    ``` bash
-    github "optimove-tech/Optimove-SDK-iOS"
-    ```
+   ```bash
+   github "optimove-tech/Optimove-SDK-iOS"
+   ```
 
 3. Run `carthage update`.
 
@@ -19,31 +17,31 @@
 An example list of the added dependencies:
 ![The list of frameworks](images/frameworks.png)
 
-6. Add a ***New Run Script Phase*** for the **App** target's ***Build Phases***, name it `Carthage`.
+6. Add a **_New Run Script Phase_** for the **App** target's **_Build Phases_**, name it `Carthage`.
 
 - 6.1. Add shell script to the Carthage's `copy-framework` phase:
 
-    ``` bash
-        /usr/local/bin/carthage copy-frameworks
-    ```
+  ```bash
+      /usr/local/bin/carthage copy-frameworks
+  ```
 
 7. On this step, you could use separated lines for input/output files, but for this tutorial, we will describe a list file. Create `.xcfilelist` files according to steps `7.1` and `7.2`. Or use already prepared `.xcfilelist` files from [source](https://github.com/optimove-tech/Optimove-SDK-iOS-Source-Code).
 
-- 7.1. Add an `input.xcfilelist` file path under ***Input Files Lists***. File has to contain:
+- 7.1. Add an `input.xcfilelist` file path under **_Input Files Lists_**. File has to contain:
 
-    ``` bash
-    $(SRCROOT)/Carthage/Build/iOS/OptimoveCore.framework
-    $(SRCROOT)/Carthage/Build/iOS/OptimoveSDK.framework
-    $(SRCROOT)/Carthage/Build/iOS/OptimoveNotificationServiceExtension.framework
-    ```
+  ```bash
+  $(SRCROOT)/Carthage/Build/iOS/OptimoveCore.framework
+  $(SRCROOT)/Carthage/Build/iOS/OptimoveSDK.framework
+  $(SRCROOT)/Carthage/Build/iOS/OptimoveNotificationServiceExtension.framework
+  ```
 
-- 7.2. Add an `output.xcfilelist` file path under ***Output Files Lists***. File has to contain:
+- 7.2. Add an `output.xcfilelist` file path under **_Output Files Lists_**. File has to contain:
 
-    ``` bash
-    $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/OptimoveSDK.framework
-    $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/OptimoveCore.framework
-    $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/OptimoveNotificationServiceExtension.framework
-    ```
+  ```bash
+  $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/OptimoveSDK.framework
+  $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/OptimoveCore.framework
+  $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/OptimoveNotificationServiceExtension.framework
+  ```
 
 ![Carthage copy-frameworks](images/carthage-copy-frameworks.png)
 
