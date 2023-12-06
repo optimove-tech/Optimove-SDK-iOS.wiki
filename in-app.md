@@ -55,7 +55,10 @@ To retrieve a list of messages from the user's inbox and present the first in th
 
 ```swift
 let inboxItems = OptimoveInApp.getInboxItems()
-let result = OptimoveInApp.presentInboxMessage(item: inboxItems[0])
+if(inboxItems.count > 0)
+{
+    let result = OptimoveInApp.presentInboxMessage(item: inboxItems[0])    
+}
 ```
 
 > Note that if in-app message display is [paused](#controlling-in-app-message-display) then inbox items will not be presented and will instead return the status `.PAUSED` to allow your app to handle the condition.
@@ -67,7 +70,10 @@ To mark a single or all inbox messages as read:
 ```swift
 //single
 let inboxItems = OptimoveInApp.getInboxItems()
-OptimoveInApp.markAsRead(item: inboxItems[0])
+if(inboxItems.count > 0)
+{
+    OptimoveInApp.markAsRead(item: inboxItems[0])
+}
 
 //all
 OptimoveInApp.markAllInboxItemsAsRead()
@@ -79,7 +85,10 @@ You can also delete an in-app message from inbox:
 
 ```swift
 let inboxItems = OptimoveInApp.getInboxItems()
-OptimoveInApp.deleteMessageFromInbox(item: inboxItems[0]);
+if(inboxItems.count > 0)
+{
+    OptimoveInApp.deleteMessageFromInbox(item: inboxItems[0]);
+}
 ```
 
 ### Inbox updated handler
@@ -125,11 +134,15 @@ Each inbox item may have an image associated with it. `getImageUrl` returns a UR
 ```swift
 let inboxItems = OptimoveInApp.getInboxItems()
 
-// Default width is 300px
-let url = inboxItems[0].getImageUrl();
+if(inboxItems.count > 0)
+{
+    // Default width is 300px
+    let url = inboxItems[0].getImageUrl();
 
-// Get URL to a 200px wide image
-let url = items[0].getImageUrl(width: 200);
+    // Get URL to a 200px wide image
+    let url = items[0].getImageUrl(width: 200);    
+}
+
 ```
 
 ## Controlling In-app Message Display
