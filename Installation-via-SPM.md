@@ -6,12 +6,3 @@
 - OptimoveSDK
 - OptimoveNotificationServiceExtension
 
-3. Go to the `Build Phases` for the main app (.app).
-4. Add the `OptimoveSDK` framework to the `Link Binaries With Libraries` list.
-![Main build phases](images/spm-main-build-phases.png)
-
-5. Go to the `Build Phases` for the notification service extension target (.appex).
-6. Add the `OptimoveNotificationServiceExtension` framework to the `Link Binaries With Libraries` list.
-7. Delete the `Embed Frameworks` section.
-![Appex build phases](images/spm-nse-build-phases.png)
-
