@@ -44,6 +44,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 If you want to delay the SDK configuration, you can do so by calling the `OptimoveConfigBuilder(region: Region, features: [Feature])` method with a region and features set that provides by Optimove CMS specialist. You can then call the `Optimove.setCredentials(optimoveCredentials: String?, optimobileCredentials: String?)` method to configure the SDK with the provided credentials.
 
+Example:
+
 ```swift
 let config = OptimoveConfigBuilder(region: .US, features: [.optimove, .optimobile]).build()
 Optimove.initialize(with: config)
