@@ -15,11 +15,3 @@
 7. Delete the `Embed Frameworks` section.
 ![Appex build phases](images/spm-nse-build-phases.png)
 
-8. Got to `General` for the notification service extension target (.appex).
-9. Verify that in the `Frameworks and Libraries` section the `OptimoveNotificationServiceExtension` framework has the status `Do Not Embed`.
-![Appex general](images/spm-nse-general.png)
-
-10. Go to the `Build Settings` for the notification service extension.
-11. Add value `@executable_path/../../Frameworks` for the `LD_RUNPATH_SEARCH_PATHS` key.
-
-These settings must be satisfied to prevent an error `Invalid bundle. The bundle '*.appex' contains disallowed file 'Frameworks'`.
