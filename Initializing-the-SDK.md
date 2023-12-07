@@ -2,11 +2,11 @@
 
 Optimove SDK provides frameworks:
 
-| Framework | Mach-O type | Allow app extension API only |
-| --- | --- | --- |
-| OptimoveSDK | dynamic | disabled |
-| OptimoveNotificationServiceExtension | dynamic | enabled |
-| OptimoveCore | dynamic | enabled |
+| Framework                            | Mach-O type | Allow app extension API only |
+| ------------------------------------ | ----------- | ---------------------------- |
+| OptimoveSDK                          | dynamic     | disabled                     |
+| OptimoveNotificationServiceExtension | dynamic     | enabled                      |
+| OptimoveCore                         | dynamic     | enabled                      |
 
 > Since version 3.0.0, the OptimoveSDK framework became a `dynamic` framework, before it was a `static` framework.
 
@@ -38,6 +38,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Optimove.initialize(with: config)
     }
 }
+```
+
+## Delaying SDK configuration
+
+If you want to delay the SDK configuration, you can do so by calling the `OptimoveConfigBuilder(region: Region, features: [Feature])` method with a region and features set that provides by Optimove CMS specialist. You can then call the `Optimove.setCredentials(optimoveCredentials: String?, optimobileCredentials: String?)` method to configure the SDK with the provided credentials.
+
+```swift
+let config = OptimoveConfigBuilder(region: .US, features: [.optimove, .optimobile]).build()
+Optimove.initialize(with: config)
+
+// time passes...
+
+Optimove.setCredentials(optimoveCredentials: "OPTIMOVE_TOKEN", optimobileCredentials: "OPTIMOBILE_TOKEN")
 ```
 
 ## Setting up Capabilities
