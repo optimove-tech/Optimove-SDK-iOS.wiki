@@ -50,7 +50,7 @@ let cfg = OptimoveConfigBuilder(optimoveCredentials: "<YOUR_OPTIMOVE_CREDENTIALS
 Optimove.initialize(config: cfg)
 ```
 
-Finally, you need to associate a domain with your app. Note that the subdomain you specify here should match the one you specified on the deep link configuration page in the Mobile Marketing UI.
+Finally, you need to associate a domain with your app. Note that the subdomain you specify here should match the one you specified on the deep link configuration page in the Optimove UI.
 
 1. Add the Associated Domains capability to your main app target
 2. Set 'domains' to `applinks:{yourSubdomain}.lnk.click`
