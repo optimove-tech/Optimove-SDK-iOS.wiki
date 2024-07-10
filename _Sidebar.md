@@ -32,6 +32,8 @@
 
 [Deferred Deep Linking](deferred-deep-linking)
 
+[Troubleshooting](troubleshooting)
+
 # Migration Guides
 
 [Migration from 3.x to 5.x](Migration-guide-from-3.x-to-5.x)
