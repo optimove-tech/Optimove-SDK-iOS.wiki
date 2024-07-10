@@ -2,7 +2,7 @@
 
 #### Notification pictures are not showing
 
-Make sure you have added NotificationServiceExtension and set up app groups as described above.
+Make sure you have added NotificationServiceExtension and set up app groups as described [here](https://github.com/optimove-tech/Optimove-SDK-iOS/wiki/push-advanced#supporting-push-delivery-tracking-dismissed-tracking-and-badges).
 
 #### No open metrics
 
