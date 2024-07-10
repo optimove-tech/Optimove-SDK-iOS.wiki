@@ -4,7 +4,7 @@
 
 Make sure you have added NotificationServiceExtension and set up app groups as described [here](https://github.com/optimove-tech/Optimove-SDK-iOS/wiki/push-advanced#supporting-push-delivery-tracking-dismissed-tracking-and-badges).
 
-#### No open metrics
+#### No push open metrics
 
 If you are setting `UNUserNotificationCenter.current().delegate`, you may be overriding the one from Optimove. You can
 
