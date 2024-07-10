@@ -1,0 +1,13 @@
+## Troubleshooting
+
+#### Notification pictures are not showing
+
+Make sure you have added NotificationServiceExtension and set up app groups as described above.
+
+#### No open metrics
+
+If you are setting `UNUserNotificationCenter.current().delegate`, you may be overriding the one from Optimove. You can
+
+- verify this is the case by not setting your delegate temporarily
+- check if functionality you are after is achievable with optimove handlers (e.g. `setPushOpenedHandler`, `setPushReceivedInForegroundHandler`)
+- if not, append desired logic instead of overriding it. For example, you can either call our delegate from your delegate or copy relevant bits doing open tracking
