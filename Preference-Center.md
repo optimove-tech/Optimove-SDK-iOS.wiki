@@ -4,8 +4,6 @@ To enable the preference center functionality, follow these steps:
 1. Add `.enablePreferenceCenter("preferenceCenterCredentialsString")` to the config builder in `Optimove.initialize()`
 2. You can find the preference center credentials string in your Optimove preference center settings screen.
 
-**Important:** You'll also need to provide your Optimove credentials for the preference center feature to work.
-
 ```swift
 Optimove.initialize(this, new OptimoveConfig.Builder(
             "optimoveCredentials",
@@ -13,8 +11,10 @@ Optimove.initialize(this, new OptimoveConfig.Builder(
             .enablePreferenceCenter("preferenceCenterCredentials")
             .build());
 ```
+**Important:** You'll also need to provide your Optimove credentials for the preference center feature to work.
 
-## Delayed Initialization 
+
+#### Delayed Initialization 
 
 You can call `Optimove.setCredentials()` with an extra `preferenceCenterCredentials` argument of type `String?`
 
@@ -29,11 +29,7 @@ You can call `Optimove.setCredentials()` with an extra `preferenceCenterCredenti
                     )
 ```
 
-## Retrieving and Updating Customer Preferences
-
-To manage preferences using the Optimove SDK, you can retrieve and update preferences asynchronously. Below is a step-by-step guide, along with examples for both retrieving and updating preferences.
-
-### Retrieving a List of Preferences
+## Retrieving a List of Preferences
 
 To fetch a list of customer preferences, use the `getPreferencesAsync` method. Here’s an example implementation: 
 ```swift
@@ -58,11 +54,8 @@ private func getPreferences() {
 }
 ```
 
-This code attempts to retrieve the preferences asynchronously. Depending on the result, it updates the `preferences` property or sets an appropriate error message.
-
-### Example for Getting and Logging a List of Preferences
-
-Here’s an example using the `getPreferencesAsync` method to log the preferences:
+## Set customer preferences
+For updating customer preferences use `setCustomerPreferencesAsync`: 
 
 ```swift
 private func updatePreferences() {
@@ -87,5 +80,3 @@ private func updatePreferences() {
     }
 }
 ```
-
-This code updates the user's preferences with the specified `topicId` and subscribed channels, then retrieves the updated preferences if the update is successful.
