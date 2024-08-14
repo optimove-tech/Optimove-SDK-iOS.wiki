@@ -46,7 +46,6 @@ private func getPreferences() {
                 self.errorMessage = "Failed to fetch preferences."
             }
         }
-
     } catch {
         self.errorMessage = error.localizedDescription
     }
