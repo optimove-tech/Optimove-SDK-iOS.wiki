@@ -66,12 +66,9 @@ Here’s an example using the `getPreferencesAsync` method to log the preferen
 
 ```swift
 private func updatePreferences() {
-    let updates = [
-        PreferenceUpdateRequest(
-            topicId: "topic-id-string",
-            subscribedChannels: [.mobilePush, .sms]
-        )
-    ]
+    var updates: [PreferenceUpdateRequest] = preferences?.topics.map { topic in
+        PreferenceUpdateRequest(topicId: topic.id, subscribedChannels: [.sms])
+    } ?? []
 
     do {
         try OptimovePreferenceCenter.getInstance().setPreferencesAsync(updates: updates) { result in
