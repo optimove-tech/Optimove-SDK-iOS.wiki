@@ -36,18 +36,17 @@ To fetch a list of customer preferences, use the `getPreferencesAsync` method.
 private func getPreferences() {
     do {
         try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, preferences in
-            DispatchQueue.main.async {
-                switch result {
-                case .success:
-                    self.preferences = preferences
-                    self.errorMessage = nil
-                case .errorUserNotSet:
-                    self.errorMessage = "User not set."
-                case .error:
-                    self.errorMessage = "Failed to fetch preferences."
-                }
+            switch result {
+            case .success:
+                self.preferences = preferences
+                self.errorMessage = nil
+            case .errorUserNotSet:
+                self.errorMessage = "User not set."
+            case .error:
+                self.errorMessage = "Failed to fetch preferences."
             }
         }
+
     } catch {
         self.errorMessage = error.localizedDescription
     }
