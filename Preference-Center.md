@@ -1,5 +1,7 @@
 ## Enable Preference Center
 
+#### Standard Initialization 
+
 To enable the preference center functionality, follow these steps:
 1. Find the preference center credentials string in your Optimove preference center settings screen.
 2. Enable preference center like so:
@@ -15,6 +17,7 @@ Optimove.initialize(this, new OptimoveConfig.Builder(
 
 #### Delayed Initialization 
 
+Similar to [here](https://github.com/optimove-tech/Optimove-SDK-iOS/wiki/Initializing-the-SDK#delaying-sdk-configuration) you can finish feature initialization later, for example, when your dynamically loaded credentials are available.
 
 1. Add preference center to the list of desired features in the config builder. Note that `.optimove` needs to be included in the set of features for the preference center to work:
 
