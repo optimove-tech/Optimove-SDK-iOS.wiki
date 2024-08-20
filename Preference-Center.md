@@ -3,7 +3,7 @@
 #### Standard Initialization 
 
 To enable the preference center functionality, follow these steps:
-1. Find the preference center credentials string in your Optimove preference center settings screen.
+1. Find the preference center credentials string in your Optimove settings under: `General/Preference Center/SDK ID`
 2. Enable preference center like so:
 
 ```swift
@@ -27,7 +27,7 @@ let builder = OptimoveConfigBuilder(
 )
 ```
 
-2. Retrieve the `preferenceCenterCredentials` string from your Optimove preference center settings screen.
+2. Retrieve the preference center credentials string from your Optimove settings under `General/Preference Center/SDK ID`
 3. Pass this string along with your other credentials in the `Optimove.setCredentials()` method as shown below:
 
 ```swift
@@ -133,7 +133,5 @@ if let preferences = preferences {
                 print("Error updating preferences: \(error.localizedDescription)")
         }
     }, updates: updates)
-} else {
-    print("Preferences have not been fetched yet.")
-}
+} 
 ```
