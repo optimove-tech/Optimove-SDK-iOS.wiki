@@ -2,7 +2,7 @@
 
 To enable the preference center functionality, follow these steps:
 1. Find the preference center credentials string in your Optimove preference center settings screen.
-2. Call `.enablePreferenceCenter("preferenceCenterCredentialsString")` on the config builder in `Optimove.initialize()`. You'll need to provide your Optimove credentials for the preference center feature to work:
+2. Call `.enablePreferenceCenter("preferenceCenterCredentialsString")` on the config builder in `Optimove.initialize()`:
 
 ```swift
 Optimove.initialize(this, new OptimoveConfig.Builder(
@@ -11,6 +11,7 @@ Optimove.initialize(this, new OptimoveConfig.Builder(
             .enablePreferenceCenter("preferenceCenterCredentials")
             .build());
 ```
+**Important:** You'll need to provide your Optimove credentials for the preference center feature to work.
 
 #### Delayed Initialization 
 
