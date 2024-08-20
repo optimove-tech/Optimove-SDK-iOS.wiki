@@ -51,6 +51,20 @@ try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, prefere
 }
 ```
 
+#### Preference Properties
+**Configured Channels** (the channels configured for the brand group)
+```swift
+preferences.configuredChannels // e.g. [.sms, .mobilePush]
+```
+**Customer Preferences**
+```swift
+preferences.customerPreferences // array of preferences, organised by topic
+preferences.customerPreferences[0].id // topic id
+preferences.customerPreferences[0].name // topic name
+preferences.customerPreferences[0].description // topic description
+preferences.customerPreferences[0].subscribedChannels // channels the customer is subscribed to, e.g. [.sms, .push]
+```
+
 ## Set customer preferences
 For updating customer preferences use `setCustomerPreferencesAsync`: 
 
