@@ -1,10 +1,10 @@
 ## Enable Preference Center
 
+To initialize Preference Center you need preference center credentials, which are per brand group. You can find them in Optimove settings under: `General/Preference Center/SDK ID`.
+
 #### Standard Initialization 
 
-To enable the preference center functionality, follow these steps:
-1. Find the preference center credentials string in your Optimove settings under: `General/Preference Center/SDK ID`
-2. Enable preference center like so:
+Enable preference center like so:
 
 ```swift
 Optimove.initialize(this, new OptimoveConfig.Builder(
@@ -19,18 +19,15 @@ Optimove.initialize(this, new OptimoveConfig.Builder(
 
 Similar to [here](https://github.com/optimove-tech/Optimove-SDK-iOS/wiki/Initializing-the-SDK#delaying-sdk-configuration) you can finish feature initialization later, for example, when your dynamically loaded credentials become available.
 
-1. Add preference center to the list of desired features in the config builder. Note that `.optimove` needs to be included in the set of features for the preference center to work:
+> Note that `.optimove` needs to be included in the set of features for the preference center to work:
 
 ```swift
-let builder = OptimoveConfigBuilder(
-  features: [.optimove, .preferenceCenter]
-)
-```
 
-2. Retrieve the preference center credentials string from your Optimove settings under `General/Preference Center/SDK ID`
-3. Pass this string along with your other credentials in the `Optimove.setCredentials()` method as shown below:
+let config = OptimoveConfigBuilder(region: .US, features: [.optimove, .preferenceCenter]).build()
+Optimove.initialize(with: config)
 
-```swift
+// time passes...
+
 Optimove.setCredentials(
   optimoveCredentials: yourOptimoveCredentials,
   optimobileCredentials: yourOptimobileCredentials,
