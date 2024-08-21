@@ -7,9 +7,7 @@ To initialize Preference Center you need preference center credentials, which ar
 Enable preference center like so:
 
 ```swift
-Optimove.initialize(this, new OptimoveConfig.Builder(
-            "optimoveCredentials",
-            "optimobileCredentials")
+Optimove.initialize(this, new OptimoveConfig.Builder("optimoveCredentials", "optimobileCredentials")
             .enablePreferenceCenter("preferenceCenterCredentials")
             .build());
 ```
