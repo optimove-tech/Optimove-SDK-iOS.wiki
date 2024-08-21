@@ -109,6 +109,7 @@ if let preferences = preferences {
     let updates = [
         OptimovePC.PreferenceUpdate(
             topicId: preferences.customerPreferences[0].id, 
+            // Note, you can only subscribe to channels that are configured
             subscribedChannels: [.sms, .mail]
         )
     ]
