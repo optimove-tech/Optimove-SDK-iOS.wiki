@@ -81,19 +81,16 @@ try OptimovePreferenceCenter.getInstance().setCustomerPreferencesAsync(completio
 ```
 
 ___
-## Complete Example: Getting, Updating, and Setting Preferences
-Here’s a full example that demonstrates how to get customer preferences, update them, and then set the updated preferences.
+## Complete Example: Getting and Setting Preferences
 
 ```swift
 var preferences: OptimovePreferences?
 
-// Step 1: Get customer preferences
 try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, fetchedPreferences in
     switch result {
         case .success(let fetchedPreferences):
             preferences = fetchedPreferences
             
-            // Example: Log the existing preferences
             for topic in fetchedPreferences.customerPreferences {
                 print("Topic ID: \(topic.id)")
                 print("Name: \(topic.name)")
@@ -102,35 +99,27 @@ try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, fetched
             }
 
         case .errorUserNotSet:
-            // Handle the case where the user is not set
-        case .errorNotConfigured:
-            // Handle the case where the preference center is not configured
-        case .error(let error):
-            // Handle other errors
+        case .errorCredentialsNotSet:
+        case .error:
+            // Handle errors
     }
 }
 
-// Step 2: Update preferences - let's assume we want to subscribe the customer to SMS and Mail for the first topic
 if let preferences = preferences {
     let updates = [
         OptimovePC.PreferenceUpdate(
-            id: preferences.customerPreferences[0].id, 
+            topicId: preferences.customerPreferences[0].id, 
             subscribedChannels: [.sms, .mail]
         )
     ]
 
-    // Step 3: Set the updated preferences
     try? OptimovePreferenceCenter.getInstance().setCustomerPreferencesAsync(completion: { setResult in
         switch setResult {
             case .success:
-                // Handle successful update
             case .errorUserNotSet:
-                // Handle the case where the user is not set
             case .errorNotConfigured:
-                // Handle the case where the preference center is not configured
-            case .error(let error):
-                // Handle other errors
-                print("Error updating preferences: \(error.localizedDescription)")
+            case .error:
+                //
         }
     }, updates: updates)
 } 
