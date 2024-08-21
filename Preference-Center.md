@@ -9,9 +9,14 @@ To initialize Preference Center you need Preference Center SDK Credentials. You 
 Enable Preference Center like so:
 
 ```swift
-Optimove.initialize(this, new OptimoveConfig.Builder("optimoveCredentials", "optimobileCredentials")
-            .enablePreferenceCenter("preferenceCenterCredentials")
-            .build());
+Optimove.initialize(
+    with: OptimoveConfigBuilder(
+        optimoveCredentials: "",
+        optimobileCredentials: ""
+    )
+    .enablePreferenceCenter(credentials: "")
+    .build()
+)
 ```
 
 #### Delayed Initialization 
@@ -22,7 +27,7 @@ Similar to [here](https://github.com/optimove-tech/Optimove-SDK-iOS/wiki/Initial
 
 ```swift
 
-let config = OptimoveConfigBuilder(region: .US, features: [.optimove, .preferenceCenter]).build()
+let config = OptimoveConfigBuilder(region: .US, features: [.optimove, .optimobile, .preferenceCenter]).build()
 Optimove.initialize(with: config)
 
 // time passes...
@@ -42,7 +47,7 @@ try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, prefere
   switch result {
     case .success: ...
     case .errorUserNotSet: ...
-    case .errorNotConfigured: ...
+    case .errorCredentialsNotSet: ...
     case .error: ...
   }
 }
@@ -70,7 +75,7 @@ try OptimovePreferenceCenter.getInstance().setCustomerPreferencesAsync(completio
   switch result {
     case .success: ...
     case .errorUserNotSet: ...
-    case .errorNotConfigured: ...
+    case .errorCredentialsNotSet: ...
     case .error: ...
   }
 }, updates: [OptimovePC.PreferenceUpdate])
@@ -114,7 +119,7 @@ if let preferences = preferences {
         switch setResult {
             case .success:
             case .errorUserNotSet:
-            case .errorNotConfigured:
+            case .errorCredentialsNotSet:
             case .error:
                 //
         }
