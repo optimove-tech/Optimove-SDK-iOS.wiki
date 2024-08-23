@@ -85,7 +85,7 @@ ___
 ## Complete Example: Getting and Setting Preferences
 
 ```swift
-var preferences: OptimovePreferences?
+var preferences: OptimovePC.Preferences?
 
 try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, fetchedPreferences in
     switch result {
