@@ -123,7 +123,7 @@ func fetchAndSetPreferences() {
                         case .success:
                             print("Success: Preferences have been updated successfully.")
                         case .errorUserNotSet:
-                            print("Error: Unable to update preferences because the user is not associated. Please set a customer id.")
+                            print("Error: Unable to update preferences. Preference Center requires an associated user. Please set a customer id.")
                         case .errorCredentialsNotSet:
                             print("Error: Unable to update preferences due to missing credentials. Please ensure your credentials are configured correctly.")
                         case .error:
@@ -133,11 +133,11 @@ func fetchAndSetPreferences() {
                 }
 
             case .errorUserNotSet:
-                print("Error: No user is associated. The Preference Center requires an associated user. Please set a user.")
+                print("Error: No user is associated. The Preference Center requires an associated user. Please set a customer id.")
             case .errorCredentialsNotSet:
                 print("Error: Credentials are not set. Please check your credentials configuration.")
             case .error:
-                print("Error: An issue occurred while fetching preferences. Please check the logs for more details.")
+                print("Error: An issue occurred while fetching preferences.")
             }
         }
     } catch {
