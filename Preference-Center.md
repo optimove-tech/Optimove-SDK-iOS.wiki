@@ -85,44 +85,63 @@ ___
 ## Complete Example: Getting and Setting Preferences
 
 ```swift
-var preferences: OptimovePC.Preferences?
+func fetchAndSetPreferences() {
+    var preferences: OptimovePC.Preferences?
 
-try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, fetchedPreferences in
-    switch result {
-        case .success(let fetchedPreferences):
-            preferences = fetchedPreferences
-            
-            for topic in fetchedPreferences.customerPreferences {
-                print("Topic ID: \(topic.id)")
-                print("Name: \(topic.name)")
-                print("Description: \(topic.description)")
-                print("Subscribed Channels: \(topic.subscribedChannels)")
+    // Fetch preferences asynchronously
+    do {
+        try OptimovePreferenceCenter.getInstance().getPreferencesAsync { result, fetchedPreferences in
+            switch result {
+            case .success:
+                preferences = fetchedPreferences
+                
+                // Now that we have preferences, we can proceed with setting them
+                if let preferences = preferences {
+                    for topic in preferences.customerPreferences {
+                        print("Topic ID: \(topic.id)")
+                        print("Name: \(topic.name)")
+                        print("Description: \(topic.description)")
+                        print("Subscribed Channels: \(topic.subscribedChannels)")
+                    }
+
+                    // Prepare updates to customer preferences
+                    let updates = [
+                        OptimovePC.PreferenceUpdate(
+                            topicId: preferences.customerPreferences[0].id,
+                            // Note: You can only subscribe to channels that are configured
+                            subscribedChannels: [.sms, .mail]
+                        ),
+                        OptimovePC.PreferenceUpdate(
+                            topicId: preferences.customerPreferences[1].id,
+                            subscribedChannels: []
+                        )
+                    ]
+
+                    // Update preferences asynchronously
+                    try? OptimovePreferenceCenter.getInstance().setCustomerPreferencesAsync(completion: { setResult in
+                        switch setResult {
+                        case .success:
+                            print("Success: Preferences have been updated successfully.")
+                        case .errorUserNotSet:
+                            print("Error: Unable to update preferences because the user is not associated. Please set a customer id.")
+                        case .errorCredentialsNotSet:
+                            print("Error: Unable to update preferences due to missing credentials. Please ensure your credentials are configured correctly.")
+                        case .error:
+                            print("Error: An issue occurred while updating preferences.")
+                        }
+                    }, updates: updates)
+                }
+
+            case .errorUserNotSet:
+                print("Error: No user is associated. The Preference Center requires an associated user. Please set a user.")
+            case .errorCredentialsNotSet:
+                print("Error: Credentials are not set. Please check your credentials configuration.")
+            case .error:
+                print("Error: An issue occurred while fetching preferences. Please check the logs for more details.")
             }
-
-        case .errorUserNotSet:
-        case .errorCredentialsNotSet:
-        case .error:
-            // Handle errors
+        }
+    } catch {
+        print("Exception: \(error.localizedDescription). Please check the stack trace for more details.")
     }
 }
-
-if let preferences = preferences {
-    let updates = [
-        OptimovePC.PreferenceUpdate(
-            topicId: preferences.customerPreferences[0].id, 
-            // Note, you can only subscribe to channels that are configured
-            subscribedChannels: [.sms, .mail]
-        )
-    ]
-
-    try? OptimovePreferenceCenter.getInstance().setCustomerPreferencesAsync(completion: { setResult in
-        switch setResult {
-            case .success:
-            case .errorUserNotSet:
-            case .errorCredentialsNotSet:
-            case .error:
-                //
-        }
-    }, updates: updates)
-} 
 ```
