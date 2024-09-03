@@ -16,6 +16,7 @@ In this guide we will discuss the steps necessary to implement the Optimove iOS 
 
 1. [Tracking custom events](wiki/Tracking-custom-events)
 2. [Location and Beacons](Location-and-Beacons)
+3. [Preference Center](Preference-Center)
 
 ## Mobile Messaging
 
