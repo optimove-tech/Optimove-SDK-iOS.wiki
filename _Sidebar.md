@@ -22,6 +22,8 @@
 
 [Location and Beacons](Location-and-Beacons)
 
+[Preference Center](Preference-Center)
+
 # Mobile Messaging
 
 [Push Setup](push-setup)
