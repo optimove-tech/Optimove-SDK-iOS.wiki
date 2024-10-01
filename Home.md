@@ -24,6 +24,7 @@ In this guide we will discuss the steps necessary to implement the Optimove iOS 
 2. [Push Advanced Features](push-advanced)
 3. [In-App Messaging](in-app)
 4. [Deferred Deep Linking](deferred-deep-linking)
+5. [Troubleshooting](troubleshooting)
 
 > **NOTE**:
 To unlock these capabilities, you will need to have added the relevant OptiMobile channels to your Optimove package. If you can’t see this feature in your Optimove instance, contact your CSM to find out more.
