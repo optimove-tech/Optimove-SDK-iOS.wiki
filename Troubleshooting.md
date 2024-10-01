@@ -12,7 +12,7 @@ If you are setting `UNUserNotificationCenter.current().delegate`, you may be ove
 - check if functionality you are after is achievable with optimove handlers (e.g. `setPushOpenedHandler`, `setPushReceivedInForegroundHandler`)
 - if not, append desired logic instead of overriding it. For example, you can either call our delegate from your delegate or copy relevant bits doing open tracking
 
-#### APNs errors
+#### Common APNs errors
 
 For more information, including error codes, refer to the [Apple documentation](https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns#Understand-error-codes)
 
