@@ -50,9 +50,9 @@ class NotificationService: UNNotificationServiceExtension {
 
 Optimove's helper function automatically adds picture attachments and buttons to the notification content. You can modify the content before calling `didReceive` or replace the implementation with your own.
 
-## Supporting push delivery tracking, dismissed tracking and badges
+## Supporting push pictures, delivery tracking, dismissed tracking and badges
 
-For push delivery tracking, dismissed tracking and badges to work correctly you need to
+For push pictures, delivery tracking, dismissed tracking and badges to work correctly you need to:
 
 1. Set up a Notification Service Extension as described above
 2. Add the `App Groups` capability to your App and Notification Service Extension targets
